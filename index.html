@@ -10,405 +10,480 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600;700&display=swap');
 
 :root {
-  --cream: #fff7eb;
-  --paper: #fffdf8;
-  --pink: #e8b3bd;
-  --light-pink: #f7dfe1;
-  --rose: #ce8495;
-  --cherry: #a52e48;
-  --dark: #70434c;
-  --beige: #e8d2b7;
-  --tape: #efd6c0;
+  --cream:#fff7eb;
+  --paper:#fffdf8;
+  --pink:#e8b3bd;
+  --light-pink:#f7dfe1;
+  --rose:#ce8495;
+  --cherry:#a52e48;
+  --dark:#70434c;
+  --beige:#ead8c2;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
-  background-color: var(--cream);
-  background-image:
-    radial-gradient(#d9b8a0 0.6px, transparent 0.6px);
-  background-size: 13px 13px;
-  min-height: 100vh;
+  margin:0;
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  background-color:var(--cream);
+  background-image:radial-gradient(#d9b8a0 .6px,transparent .6px);
+  background-size:13px 13px;
+  min-height:100vh;
 }
 
 .page {
-  width: min(1050px, 94%);
-  margin: auto;
-  padding-bottom: 60px;
+  width:min(1050px,94%);
+  margin:auto;
+  padding-bottom:60px;
 }
 
 /* PORTADA */
 
 header {
-  text-align: center;
-  padding: 45px 12px 20px;
+  text-align:center;
+  padding:45px 12px 20px;
 }
 
 .eyebrow {
-  color: var(--cherry);
-  letter-spacing: 3px;
-  font-size: 10px;
-  font-weight: 700;
+  color:var(--cherry);
+  letter-spacing:3px;
+  font-size:10px;
+  font-weight:700;
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 7vw, 65px);
-  font-weight: 500;
-  margin: 12px 0 5px;
-  color: var(--cherry);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,7vw,65px);
+  font-weight:500;
+  margin:12px 0 5px;
+  color:var(--cherry);
 }
 
 .subtitle {
-  font-family: 'Caveat', cursive;
-  font-size: 25px;
-  margin: 5px 0 22px;
-  color: #a56d76;
+  font-family:'Caveat',cursive;
+  font-size:25px;
+  margin:5px 0 22px;
+  color:#a56d76;
 }
 
 .polaroid {
-  width: min(340px, 82%);
-  background: white;
-  padding: 12px 12px 20px;
-  margin: 22px auto 30px;
-  box-shadow: 0 8px 22px #70434c20;
-  transform: rotate(-2deg);
-  position: relative;
+  width:min(340px,82%);
+  background:white;
+  padding:12px 12px 20px;
+  margin:22px auto 30px;
+  box-shadow:0 8px 22px #70434c20;
+  transform:rotate(-2deg);
+  position:relative;
 }
 
 .polaroid::before {
-  content: "";
-  position: absolute;
-  width: 85px;
-  height: 23px;
-  background: #e9c9b5b8;
-  top: -11px;
-  left: 37%;
-  transform: rotate(4deg);
-  z-index: 2;
+  content:"";
+  position:absolute;
+  width:85px;
+  height:23px;
+  background:#e9c9b5b8;
+  top:-11px;
+  left:37%;
+  transform:rotate(4deg);
+  z-index:2;
 }
 
 .photo-placeholder {
-  min-height: 260px;
-  background:
-    linear-gradient(145deg, #f8e5e3, #ead0c4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-  color: #a66d77;
-  font-family: 'Caveat', cursive;
-  font-size: 24px;
+  min-height:260px;
+  background:linear-gradient(145deg,#f8e5e3,#ead0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  color:#a66d77;
+  font-family:'Caveat',cursive;
+  font-size:24px;
 }
 
 .polaroid-caption {
-  font-family: 'Caveat', cursive;
-  text-align: center;
-  font-size: 25px;
-  padding-top: 12px;
+  font-family:'Caveat',cursive;
+  text-align:center;
+  font-size:25px;
+  padding-top:12px;
 }
 
 .intro {
-  max-width: 470px;
-  margin: 0 auto 30px;
-  line-height: 1.8;
-  font-size: 13px;
+  max-width:470px;
+  margin:0 auto 30px;
+  line-height:1.8;
+  font-size:13px;
 }
 
 /* CALENDARIO */
 
 .section-title {
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 500;
-  margin: 35px 0 7px;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:500;
+  margin:35px 0 7px;
 }
 
 .section-note {
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-bottom: 28px;
-  color: #a77c7d;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:28px;
+  color:#a77c7d;
 }
 
 .calendar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 95px;
-  grid-auto-flow: dense;
-  gap: 16px;
-  align-items: stretch;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:85px;
+  grid-auto-flow:row dense;
+  gap:17px;
+  align-items:stretch;
+  padding:10px 5px;
 }
 
-/* CINCO MEDIDAS DIFERENTES */
+/* TARJETAS */
 
 .day {
-  position: relative;
-  border: none;
-  cursor: pointer;
-  overflow: hidden;
-  color: var(--dark);
-  box-shadow: 2px 5px 10px #68434c20;
-  transition: transform .25s, box-shadow .25s;
-  padding: 12px;
-  font-family: 'Caveat', cursive;
-  background: var(--paper);
-  min-width: 0;
+  position:relative;
+  border:0;
+  padding:0;
+  min-width:0;
+  overflow:visible;
+  cursor:pointer;
+  background:transparent;
+  color:var(--dark);
+  font-family:'Caveat',cursive;
+  transition:filter .25s;
+  isolation:isolate;
 }
 
 .day:hover {
-  transform: rotate(0deg) scale(1.035);
-  box-shadow: 4px 8px 16px #68434c30;
-  z-index: 2;
+  filter:drop-shadow(3px 6px 5px #70434c30);
+  z-index:3;
 }
 
-.day::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid #ffffff8a;
-  pointer-events: none;
+.day-inner {
+  position:absolute;
+  inset:0;
+  overflow:visible;
 }
 
-.day .number {
-  font-size: 31px;
-  font-weight: 600;
-  position: relative;
-  z-index: 1;
+/* LO QUE SE VE DEBAJO DEL PAPEL */
+
+.underlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:1px dashed #b77c7c80;
+  background:#fffaf0;
+  color:var(--cherry);
+  box-shadow:inset 0 0 15px #e8c5bd55;
 }
 
-.day .small-note {
-  display: block;
-  font-size: 15px;
-  margin-top: 4px;
-  position: relative;
-  z-index: 1;
+.underlay-number {
+  font-size:32px;
+  font-weight:700;
 }
 
-.day .heart {
-  position: absolute;
-  right: 12px;
-  bottom: 8px;
-  font-size: 20px;
+.underlay-note {
+  font-size:16px;
 }
 
-/* Tamaños */
+.underlay-heart {
+  font-size:19px;
+  position:absolute;
+  bottom:6px;
+  right:9px;
+}
+
+/* DOS MITADES DEL PAPEL */
+
+.paper-half {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:54%;
+  z-index:2;
+  transition:transform 1s cubic-bezier(.2,.8,.2,1),
+             opacity .8s ease;
+  background:var(--card-color);
+  box-shadow:2px 4px 8px #70434c20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backface-visibility:hidden;
+}
+
+.paper-left {
+  left:0;
+  clip-path:polygon(0 0,100% 3%,92% 16%,100% 28%,89% 43%,100% 58%,91% 76%,100% 100%,0 100%);
+}
+
+.paper-right {
+  right:0;
+  clip-path:polygon(0 3%,100% 0,100% 100%,0 100%,10% 80%,0 63%,11% 47%,0 29%,10% 15%);
+}
+
+.paper-number {
+  font-size:32px;
+  font-weight:700;
+  text-shadow:0 1px 2px #ffffff55;
+}
+
+.paper-left .paper-number {
+  transform:translateX(12px);
+}
+
+.paper-right .paper-number {
+  transform:translateX(-12px);
+}
+
+/* TAMAÑOS */
 
 .size-small {
-  grid-column: span 1;
-  grid-row: span 1;
+  grid-column:span 1;
+  grid-row:span 1;
 }
 
 .size-wide {
-  grid-column: span 2;
-  grid-row: span 1;
+  grid-column:span 2;
+  grid-row:span 1;
 }
 
 .size-tall {
-  grid-column: span 1;
-  grid-row: span 2;
+  grid-column:span 1;
+  grid-row:span 2;
 }
 
 .size-large {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column:span 2;
+  grid-row:span 2;
 }
 
-/* Colores y giros */
+/* CINCO COLORES */
 
-.color-1 {
-  background: #f6dfe1;
-  transform: rotate(-2deg);
+.color-1 { --card-color:#f6dfe1; }
+.color-2 { --card-color:#fffdf8; }
+.color-3 { --card-color:#e9b7c1; }
+.color-4 { --card-color:#a83249; }
+.color-5 { --card-color:#ead8c2; }
+
+.color-4 .paper-number {
+  color:#fff8ee;
 }
 
-.color-2 {
-  background: #fffdf8;
-  transform: rotate(1.5deg);
+/* FORMAS IRREGULARES */
+
+.day:nth-child(3n) .paper-half {
+  filter:brightness(.99);
 }
 
-.color-3 {
-  background: #e9b7c1;
-  color: #713e4b;
+.day:nth-child(4n) .day-inner {
+  transform:rotate(1.5deg);
 }
 
-.color-4 {
-  background: #a83249;
-  color: #fff7eb;
-  transform: rotate(1.5deg);
+.day:nth-child(5n) .day-inner {
+  transform:rotate(-2deg);
 }
 
-.color-5 {
-  background: #ead8c2;
-  transform: rotate(-1deg);
-}
-
-.day:nth-child(3n) {
-  border-radius: 2px 7px 3px 5px;
-}
-
-.day:nth-child(4n) {
-  border-radius: 5px 2px 7px 3px;
-}
-
-.day:nth-child(5n) {
-  clip-path: polygon(1% 2%, 98% 0, 100% 97%, 2% 100%);
-}
-
-/* LA ÚNICA CASILLA ESPECIAL: 24 */
+/* EL DÍA 24: PROTAGONISTA */
 
 .day.day-24 {
-  grid-column: span 2;
-  grid-row: span 3;
-  background: var(--cherry);
-  color: #fff8ee;
-  transform: rotate(-1deg);
-  padding: 20px;
+  grid-column:2 / span 2;
+  grid-row:4 / span 2;
+  z-index:1;
 }
 
-.day-24 .number {
-  font-size: 65px;
+.day-24 .underlay-number {
+  font-size:65px;
 }
 
-.day-24 .small-note {
-  font-size: 23px;
+.day-24 .underlay-note {
+  font-size:22px;
 }
 
-/* PAPEL RASGADO */
-
-.day.tearing {
-  animation: tearAway .65s ease-in forwards;
-  pointer-events: none;
+.day-24 .paper-number {
+  font-size:60px;
 }
 
-@keyframes tearAway {
-  0% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-    clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
-  }
-  35% {
-    transform: rotate(-5deg) scale(1.04);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-18px) rotate(8deg) scale(.9);
-    clip-path: polygon(0 0,100% 12%,85% 50%,100% 100%,0 90%,12% 50%);
-  }
+.day-24 .paper-left,
+.day-24 .paper-right {
+  background:var(--cherry);
+  color:#fff8ee;
+}
+
+/* ANIMACIÓN DE PAPEL ROTO */
+
+.day.opened .paper-left {
+  transform:translateX(-76%) rotate(-13deg) translateY(-7px);
+}
+
+.day.opened .paper-right {
+  transform:translateX(76%) rotate(13deg) translateY(7px);
+}
+
+/* BORDES RASGADOS Y RESTOS VISIBLES */
+
+.day.opened .paper-half {
+  opacity:1;
+  box-shadow:2px 5px 7px #70434c30;
+}
+
+.day.opened {
+  cursor:pointer;
+}
+
+.day.opened .underlay {
+  background:#fff9f0;
+}
+
+.day.opened .underlay::after {
+  content:"ABIERTO ♡";
+  position:absolute;
+  top:7px;
+  font-family:'DM Sans',sans-serif;
+  font-size:8px;
+  letter-spacing:1px;
+  color:#b47c80;
+}
+
+.day.opened .paper-left::after,
+.day.opened .paper-right::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0 8px,
+    #ffffff22 9px 10px
+  );
+  pointer-events:none;
+}
+
+.day.opening {
+  pointer-events:none;
 }
 
 /* MODAL */
 
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #48232edb;
-  z-index: 10;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#48232edb;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
 
 .modal.show {
-  display: flex;
-  animation: fadeIn .3s ease;
+  display:flex;
+  animation:fadeIn .3s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity:0; }
+  to { opacity:1; }
 }
 
 .modal-paper {
-  background: var(--paper);
-  background-image: radial-gradient(#d9b8a0 0.5px, transparent 0.5px);
-  background-size: 12px 12px;
-  width: min(430px, 100%);
-  padding: 35px 25px;
-  text-align: center;
-  box-shadow: 0 15px 50px #0003;
-  position: relative;
-  transform: rotate(-1deg);
-  animation: appear .4s ease;
+  background-color:var(--paper);
+  background-image:radial-gradient(#d9b8a0 .5px,transparent .5px);
+  background-size:12px 12px;
+  width:min(430px,100%);
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 15px 50px #0003;
+  position:relative;
+  transform:rotate(-1deg);
+  animation:appear .4s ease;
 }
 
 @keyframes appear {
-  from { transform: translateY(20px) rotate(-3deg); }
-  to { transform: translateY(0) rotate(-1deg); }
+  from { transform:translateY(20px) rotate(-3deg); }
+  to { transform:translateY(0) rotate(-1deg); }
 }
 
 .modal-day {
-  font-family: 'Caveat', cursive;
-  font-size: 24px;
-  color: var(--cherry);
+  font-family:'Caveat',cursive;
+  font-size:24px;
+  color:var(--cherry);
 }
 
 .modal-paper h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 28px;
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:28px;
 }
 
 .modal-message {
-  line-height: 1.8;
-  font-size: 14px;
-  white-space: pre-line;
+  line-height:1.8;
+  font-size:14px;
+  white-space:pre-line;
 }
 
 .close {
-  margin-top: 22px;
-  border: 0;
-  padding: 11px 25px;
-  border-radius: 30px;
-  background: var(--cherry);
-  color: white;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  margin-top:22px;
+  border:0;
+  padding:11px 25px;
+  border-radius:30px;
+  background:var(--cherry);
+  color:white;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
 }
 
 footer {
-  text-align: center;
-  padding: 45px 10px 10px;
-  font-family: 'Caveat', cursive;
-  font-size: 23px;
-  color: var(--cherry);
+  text-align:center;
+  padding:45px 10px 10px;
+  font-family:'Caveat',cursive;
+  font-size:23px;
+  color:var(--cherry);
 }
 
 /* MÓVIL */
 
-@media (max-width: 650px) {
-  header {
-    padding-top: 30px;
-  }
+@media(max-width:650px) {
+  header { padding-top:30px; }
 
   .calendar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 90px;
-    gap: 12px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:90px;
+    gap:14px;
   }
 
-  .day .number {
-    font-size: 27px;
+  .day.day-24 {
+    grid-column:1 / span 2;
+    grid-row:7 / span 2;
   }
 
-  .day-24 .number {
-    font-size: 54px;
+  .day-24 .underlay-number {
+    font-size:54px;
   }
 
-  .day-24 .small-note {
-    font-size: 19px;
+  .day-24 .underlay-note {
+    font-size:19px;
+  }
+
+  .day-24 .paper-number {
+    font-size:52px;
   }
 
   .photo-placeholder {
-    min-height: 220px;
+    min-height:220px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .paper-half {
+    transition-duration:.1s;
   }
 }
 </style>
@@ -426,16 +501,13 @@ footer {
     <div class="photo-placeholder">
       Aquí irá nuestra foto favorita ♡
     </div>
-    <div class="polaroid-caption">
-      Tú y yo, siempre.
-    </div>
+    <div class="polaroid-caption">Tú y yo, siempre.</div>
   </div>
 
   <p class="intro">
     He preparado algo muy especial para ti.
     Cada día esconde un pequeño trocito de nosotros.
-    Abre cada papel, descubre lo que hay debajo
-    y disfruta de nuestro diciembre.
+    Busca tu papelito, rómpelo y descubre lo que hay debajo.
   </p>
 </header>
 
@@ -444,10 +516,7 @@ footer {
 
 <main class="calendar" id="calendar"></main>
 
-<footer>
-  Con todo mi amor, para ti. ♡
-</footer>
-
+<footer>Con todo mi amor, para ti. ♡</footer>
 </div>
 
 <div class="modal" id="modal">
@@ -461,10 +530,9 @@ footer {
 
 <script>
 const MODO_PRUEBA = true;
+const STORAGE_KEY = "nuestroPequenoDiciembre2026_abiertos";
 
-// Cuando terminemos el calendario y quieras compartirlo,
-// cambia MODO_PRUEBA a false para activar las fechas.
-
+// Las sorpresas de ejemplo se personalizarán más adelante.
 const surprises = [
   ["Un comienzo", "Hoy empieza nuestro pequeño diciembre. Y no se me ocurre nadie mejor con quien compartirlo."],
   ["Una razón", "Una de las cosas que más me gustan de ti es tu manera de hacerme sonreír."],
@@ -492,9 +560,8 @@ const surprises = [
   ["Feliz Navidad", "Mi deseo es seguir compartiendo la vida contigo. Te quiero muchísimo. ♡"]
 ];
 
-// Cinco tamaños diferentes.
-// El día 24 tiene un tamaño exclusivo y más grande.
-
+// Distribución variada de tamaños.
+// El 24 tiene una posición y tamaño exclusivos.
 const sizes = [
   "size-small", "size-wide", "size-tall",
   "size-small", "size-wide", "size-small",
@@ -519,54 +586,124 @@ const notes = [
   "con cariño"
 ];
 
+// Orden mezclado para que no se lea como una cuadrícula normal.
+const shuffledDays = [
+  7, 2, 13, 4, 18, 9,
+  21, 24, 5, 11, 16, 1,
+  14, 3, 22, 8, 19, 6,
+  12, 17, 10, 23, 15, 20
+];
+
 const calendar = document.getElementById("calendar");
 
-for (let i = 1; i <= 24; i++) {
+function getOpenedDays() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveOpenedDay(day) {
+  const opened = getOpenedDays();
+
+  if (!opened.includes(day)) {
+    opened.push(day);
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
+  } catch (error) {
+    console.warn("No se pudo guardar el progreso en este navegador.");
+  }
+}
+
+function createDay(day) {
   const button = document.createElement("button");
+  const size = sizes[day - 1];
+  const color = colors[(day - 1) % colors.length];
 
-  button.className = "day " +
-    (i === 24 ? "day-24" : sizes[i-1]) +
-    " " + colors[(i-1) % colors.length];
-
-  const note = i === 24 ? "Nuestro último regalo ♡" : notes[(i-1) % notes.length];
+  button.type = "button";
+  button.className = "day " + size + " " + color;
+  button.dataset.day = day;
+  button.setAttribute("aria-label", "Abrir día " + day);
 
   button.innerHTML = `
-    <span class="number">${i}</span>
-    <span class="small-note">${note}</span>
-    <span class="heart">♡</span>
+    <span class="day-inner">
+      <span class="underlay">
+        <span class="underlay-number">${day}</span>
+        <span class="underlay-note">♡</span>
+        <span class="underlay-heart">✧</span>
+      </span>
+
+      <span class="paper-half paper-left">
+        <span class="paper-number">${day}</span>
+      </span>
+
+      <span class="paper-half paper-right">
+        <span class="paper-number">${day}</span>
+      </span>
+    </span>
   `;
 
-  button.addEventListener("click", () => openDay(i, button));
+  if (getOpenedDays().includes(day)) {
+    button.classList.add("opened");
+  }
 
-  calendar.appendChild(button);
+  button.addEventListener("click", () => openDay(day, button));
+
+  return button;
+}
+
+function renderCalendar() {
+  calendar.innerHTML = "";
+
+  shuffledDays.forEach(day => {
+    calendar.appendChild(createDay(day));
+  });
 }
 
 function openDay(day, button) {
   const today = new Date();
   const currentDate = new Date(2026, 11, day);
-  today.setHours(0,0,0,0);
+  today.setHours(0, 0, 0, 0);
 
   if (!MODO_PRUEBA && today < currentDate) {
     alert("¡Todavía no! Este papelito tiene que esperar a su día ♡");
     return;
   }
 
-  if (button.classList.contains("tearing")) return;
+  // Si ya estaba abierto, no vuelve a romperse.
+  if (button.classList.contains("opened")) {
+    showSurprise(day);
+    return;
+  }
 
-  button.classList.add("tearing");
+  // Guardar el día inmediatamente.
+  saveOpenedDay(day);
+
+  // Activar la animación de las dos mitades.
+  button.classList.add("opening");
 
   setTimeout(() => {
-    document.getElementById("modalDay").textContent =
-      "DÍA " + day + " DE DICIEMBRE";
+    button.classList.remove("opening");
+    button.classList.add("opened");
+    showSurprise(day);
+  }, 1050);
+}
 
-    document.getElementById("modalTitle").textContent =
-      surprises[day-1][0];
+function showSurprise(day) {
+  document.getElementById("modalDay").textContent =
+    "DÍA " + day + " DE DICIEMBRE";
 
-    document.getElementById("modalMessage").textContent =
-      surprises[day-1][1];
+  document.getElementById("modalTitle").textContent =
+    surprises[day - 1][0];
 
-    document.getElementById("modal").classList.add("show");
-  }, 620);
+  document.getElementById("modalMessage").textContent =
+    surprises[day - 1][1];
+
+  document.getElementById("modal").classList.add("show");
 }
 
 function closeModal() {
@@ -576,6 +713,8 @@ function closeModal() {
 document.getElementById("modal").addEventListener("click", function(event) {
   if (event.target === this) closeModal();
 });
+
+renderCalendar();
 </script>
 
 </body>
