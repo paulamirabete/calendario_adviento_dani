@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días para ti ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #d99aa8;
+  --dark: #704b55;
+  --cream: #fffaf5;
+  --pale: #f8e9e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%, #f5e1e4 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #f1e4d7 0%, transparent 45%),
+    var(--cream);
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 55px 20px 25px;
+}
+
+.heart {
+  font-size: 30px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 58px);
+  font-weight: 500;
+  margin: 15px 0 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #a47d84;
+}
+
+.intro {
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 0 20px;
+  line-height: 1.8;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  text-align: center;
+}
+
+.calendar {
+  max-width: 780px;
+  margin: 35px auto 55px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.day {
+  min-height: 125px;
+  border: 1px solid #efd6d9;
+  border-radius: 17px;
+  background: rgba(255,255,255,.72);
+  color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 5px 15px #9f727014;
+  font-family: inherit;
+}
+
+.day:not(:disabled):hover {
+  transform: translateY(-5px);
+  background: white;
+  box-shadow: 0 10px 22px #9f727028;
+}
+
+.day .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+}
+
+.day .symbol { font-size: 21px; }
+
+.day small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.day:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  background: #f3ebeb;
+}
+
+.day.today {
+  border: 2px solid var(--pink);
+  background: #fff3f4;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #a47d84;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #4a303b99;
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+  background: var(--cream);
+  border-radius: 23px;
+  max-width: 440px;
+  width: 100%;
+  padding: 35px 25px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 50px #39232c44;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.modal-content p {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: 0;
+  background: none;
+  font-size: 25px;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.modal-heart { font-size: 35px; }
+
+@media(max-width: 500px) {
+  .calendar { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .day { min-height: 105px; }
+  .day .number { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="heart">♡</div>
+  <h1>24 días para ti</h1>
+  <div class="subtitle">UN DICIEMBRE MUY NUESTRO · 2026</div>
+</header>
+
+<div class="intro">
+  «He preparado algo para ti. Una pequeña sorpresa cada día,
+  para recordarte lo especial que eres para mí.»
+</div>
+
+<main class="calendar" id="calendar"></main>
+
+<footer>
+  Hecho con muchísimo amor, solamente para ti ♡
+</footer>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-heart">♡</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+const year = 2026;
+
+// Cambia a false antes de compartir la web.
+// En modo prueba puedes abrir todos los días.
+const MODO_PRUEBA = true;
+
+const surprises = [
+  ["Una pequeña bienvenida", "Empieza diciembre y quería recordarte que eres una de las personas más especiales de mi vida. ❤️"],
+  ["Un recuerdo nuestro", "Aquí añadiremos una de nuestras fotografías favoritas y la historia que hay detrás."],
+  ["10 cosas que adoro de ti", "Tu sonrisa, tu forma de ser, cómo me haces sentir... ¡Y todavía quedan muchísimas más!"],
+  ["Nuestra canción", "Aquí pondremos esa canción que siempre me recuerda a nosotros."],
+  ["Un vale especial", "Vale por una cita sorpresa organizada por mí. ¡Tú solo tienes que disfrutar!"],
+  ["Una carta para ti", "Hoy quiero dedicarte unas palabras que salen directamente de mi corazón."],
+  ["¿Cuánto me conoces?", "Hoy toca un pequeño juego sobre nuestra relación. ¡A ver cuántas aciertas!"],
+  ["Nuestro viaje", "Un espacio para recordar nuestras aventuras y todos esos momentos que vivimos juntos."],
+  ["Una razón más", "Porque contigo hasta los días más normales se convierten en especiales."],
+  ["Un reto para dos", "Hoy tenemos una misión: hacer algo juntos que nos haga reír muchísimo."],
+  ["Una foto especial", "Una imagen, mil recuerdos y una persona con la que quiero seguir creando muchos más."],
+  ["Cuando me eches de menos", "Cierra los ojos un momento e imagina que te estoy dando un abrazo enorme."],
+  ["Nuestro futuro", "Todavía nos quedan tantos lugares por conocer, planes por cumplir y aventuras por vivir."],
+  ["Un pequeño test", "¿Recuerdas cuál fue nuestra primera...? ¡Hoy toca poner a prueba tu memoria!"],
+  ["Mi parte favorita", "Mi parte favorita de cualquier día es saber que te tengo en mi vida."],
+  ["Un mensaje secreto", "Hay cosas que nunca me cansaré de decirte: te quiero muchísimo."],
+  ["Playlist nuestra", "Hoy te regalo una selección de canciones que me hacen pensar en ti."],
+  ["Una cita pendiente", "Tenemos una nueva cita pendiente. ¡Pronto descubrirás cuál!"],
+  ["Lo que admiro de ti", "Admiro tus sueños, tus ganas y esa forma tan tuya de ver el mundo."],
+  ["Un recuerdo divertido", "Hoy toca recordar alguna de nuestras tonterías y reírnos otra vez."],
+  ["Una carta para tu yo del futuro", "Espero que cuando leas esto sigamos cumpliendo sueños juntos."],
+  ["24 motivos", "Podría escribir muchísimos más, pero hoy te dejo 24 motivos por los que eres tan importante."],
+  ["Ya casi estamos", "Mañana llega una sorpresa muy especial. Gracias por abrir una ventanita cada día."],
+  ["Mi regalo más especial", "Feliz Navidad, mi amor. Mi deseo es seguir compartiendo contigo muchísimos diciembres. Te quiero. ❤️"]
+];
+
+const icons = ["🎁","📸","💌","🎵","🎟️","💗","🎮","✈️","🌷","✨","📷","🫂","🌍","❓","❤️","🔐","🎧","🥂","⭐","😂","💭","💕","🎄","🎁"];
+
+const calendar = document.getElementById("calendar");
+const today = new Date();
+const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+const start = new Date(year, 11, 1);
+
+surprises.forEach((surprise, index) => {
+  const number = index + 1;
+  const unlockDate = new Date(year, 11, number);
+  const unlocked = MODO_PRUEBA || currentDate >= unlockDate;
+
+  const button = document.createElement("button");
+  button.className = "day";
+  button.disabled = !unlocked;
+
+  if (currentDate.getTime() === unlockDate.getTime()) {
+    button.classList.add("today");
+  }
+
+  button.innerHTML = `
+    <span class="symbol">${unlocked ? icons[index] : "🔒"}</span>
+    <span class="number">${String(number).padStart(2,"0")}</span>
+    <small>${unlocked ? "Abrir" : "Próximamente"}</small>
+  `;
+
+  button.addEventListener("click", () => {
+    document.getElementById("modalTitle").textContent = surprise[0];
+    document.getElementById("modalText").textContent = surprise[1];
+    document.getElementById("modal").classList.add("show");
+  });
+
+  calendar.appendChild(button);
+});
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function closeOutside(event) {
+  if (event.target.id === "modal") closeModal();
+}
+</script>
+</body>
+</html>
+  
