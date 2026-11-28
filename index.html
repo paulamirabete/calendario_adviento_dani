@@ -790,31 +790,75 @@ ordenDias.forEach((day, index) => {
 ------------------------------------------------- */
 
 function openDay(button, day) {
-  // Si ya estaba abierta, no repetimos la animación.
-  if (button.classList.contains("opened")) return;
 
-  // Fuera del modo de prueba, solo se abren los días
-  // que ya han llegado en diciembre.
+  // Si ya está abierta, mostramos otra vez la sorpresa.
+  if (button.classList.contains("opened")) {
+    showSurprise(day);
+    return;
+  }
+
+  // Comprobar la fecha si no estamos probando.
   if (!MODO_PRUEBA) {
     const today = new Date();
-    const available = today.getMonth() === 11 && today.getDate() >= day;
+    const available =
+      today.getMonth() === 11 && today.getDate() >= day;
 
-    if (!available) {
-      return;
-    }
+    if (!available) return;
   }
 
   button.classList.add("opening");
-
-  // Guardamos el día para que siga abierto al volver.
   saveOpenedDay(day);
 
-  // La rotura ocurre dentro del cuadrado.
+  // Primero se rompe el papel.
   window.setTimeout(() => {
     button.classList.remove("opening");
     button.classList.add("opened");
-  }, 80);
+
+    // Después aparece la sorpresa grande.
+    showSurprise(day);
+  }, 1300);
 }
+
+function showSurprise(day) {
+  const surprise = sorpresas[day];
+
+  document.getElementById("surpriseDay").textContent =
+    "DÍA " + day + " · UNA SORPRESA PARA TI";
+
+  document.getElementById("surpriseEmoji").textContent =
+    surprise.emoji || "♡";
+
+  document.getElementById("surpriseMessage").textContent =
+    surprise.mensaje || "";
+
+  const image = document.getElementById("surpriseImage");
+
+  if (surprise.imagen && surprise.imagen.trim() !== "") {
+    image.src = surprise.imagen;
+    image.style.display = "block";
+  } else {
+    image.removeAttribute("src");
+    image.style.display = "none";
+  }
+
+  document.getElementById("surpriseOverlay").classList.add("visible");
+}
+
+function closeSurprise() {
+  document.getElementById("surpriseOverlay").classList.remove("visible");
+}
+
+// Cerrar pulsando fuera de la tarjeta.
+document.getElementById("surpriseOverlay").addEventListener("click", (event) => {
+  if (event.target.id === "surpriseOverlay") {
+    closeSurprise();
+  }
+});
+
+// También se puede cerrar con Escape.
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeSurprise();
+});
 
 
 /* ------------------------------------------------
@@ -832,3 +876,18 @@ if (FOTO_PORTADA.trim() !== "") {
 </script>
 </body>
 </html>
+</div>
+
+<div class="surprise-overlay" id="surpriseOverlay">
+  <div class="surprise-card">
+    <button class="surprise-close" onclick="closeSurprise()" aria-label="Cerrar">×</button>
+    <div class="surprise-day" id="surpriseDay"></div>
+    <img class="surprise-big-image" id="surpriseImage" alt="Foto sorpresa">
+    <div class="surprise-big-emoji" id="surpriseEmoji"></div>
+    <div class="surprise-big-message" id="surpriseMessage"></div>
+    <div class="surprise-bottom">Hecho con amor, para ti ♡</div>
+  </div>
+</div>
+</body>
+</html>
+</body>
