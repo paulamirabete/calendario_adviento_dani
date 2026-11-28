@@ -4,298 +4,579 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24 días para ti ❤️</title>
+<title>Nuestro pequeño diciembre ♡</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600;700&display=swap');
 
 :root {
-  --pink: #d99aa8;
-  --dark: #704b55;
-  --cream: #fffaf5;
-  --pale: #f8e9e9;
+  --cream: #fff7eb;
+  --paper: #fffdf8;
+  --pink: #e8b3bd;
+  --light-pink: #f7dfe1;
+  --rose: #ce8495;
+  --cherry: #a52e48;
+  --dark: #70434c;
+  --beige: #e8d2b7;
+  --tape: #efd6c0;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   color: var(--dark);
   font-family: 'DM Sans', sans-serif;
-  background:
-    radial-gradient(ellipse at 10% 10%, #f5e1e4 0%, transparent 45%),
-    radial-gradient(ellipse at 90% 80%, #f1e4d7 0%, transparent 45%),
-    var(--cream);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(#d9b8a0 0.6px, transparent 0.6px);
+  background-size: 13px 13px;
   min-height: 100vh;
 }
 
+.page {
+  width: min(1050px, 94%);
+  margin: auto;
+  padding-bottom: 60px;
+}
+
+/* PORTADA */
+
 header {
   text-align: center;
-  padding: 55px 20px 25px;
+  padding: 45px 12px 20px;
 }
 
-.heart {
-  font-size: 30px;
-  animation: heartbeat 1.8s infinite;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.15); }
+.eyebrow {
+  color: var(--cherry);
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 7vw, 58px);
+  font-size: clamp(38px, 7vw, 65px);
   font-weight: 500;
-  margin: 15px 0 8px;
+  margin: 12px 0 5px;
+  color: var(--cherry);
 }
 
 .subtitle {
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: #a47d84;
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  margin: 5px 0 22px;
+  color: #a56d76;
+}
+
+.polaroid {
+  width: min(340px, 82%);
+  background: white;
+  padding: 12px 12px 20px;
+  margin: 22px auto 30px;
+  box-shadow: 0 8px 22px #70434c20;
+  transform: rotate(-2deg);
+  position: relative;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 23px;
+  background: #e9c9b5b8;
+  top: -11px;
+  left: 37%;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.photo-placeholder {
+  min-height: 260px;
+  background:
+    linear-gradient(145deg, #f8e5e3, #ead0c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  color: #a66d77;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+}
+
+.polaroid-caption {
+  font-family: 'Caveat', cursive;
+  text-align: center;
+  font-size: 25px;
+  padding-top: 12px;
 }
 
 .intro {
-  max-width: 430px;
-  margin: 25px auto;
-  padding: 0 20px;
+  max-width: 470px;
+  margin: 0 auto 30px;
   line-height: 1.8;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 17px;
+  font-size: 13px;
+}
+
+/* CALENDARIO */
+
+.section-title {
   text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin: 35px 0 7px;
+}
+
+.section-note {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+  color: #a77c7d;
 }
 
 .calendar {
-  max-width: 780px;
-  margin: 35px auto 55px;
-  padding: 0 20px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 95px;
+  grid-auto-flow: dense;
+  gap: 16px;
+  align-items: stretch;
 }
+
+/* CINCO MEDIDAS DIFERENTES */
 
 .day {
-  min-height: 125px;
-  border: 1px solid #efd6d9;
-  border-radius: 17px;
-  background: rgba(255,255,255,.72);
-  color: var(--dark);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
+  position: relative;
+  border: none;
   cursor: pointer;
-  transition: .25s;
-  box-shadow: 0 5px 15px #9f727014;
-  font-family: inherit;
+  overflow: hidden;
+  color: var(--dark);
+  box-shadow: 2px 5px 10px #68434c20;
+  transition: transform .25s, box-shadow .25s;
+  padding: 12px;
+  font-family: 'Caveat', cursive;
+  background: var(--paper);
+  min-width: 0;
 }
 
-.day:not(:disabled):hover {
-  transform: translateY(-5px);
-  background: white;
-  box-shadow: 0 10px 22px #9f727028;
+.day:hover {
+  transform: rotate(0deg) scale(1.035);
+  box-shadow: 4px 8px 16px #68434c30;
+  z-index: 2;
+}
+
+.day::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff8a;
+  pointer-events: none;
 }
 
 .day .number {
-  font-family: 'Playfair Display', serif;
-  font-size: 35px;
+  font-size: 31px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
 }
 
-.day .symbol { font-size: 21px; }
-
-.day small {
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.day .small-note {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
 }
 
-.day:disabled {
-  opacity: .48;
-  cursor: not-allowed;
-  background: #f3ebeb;
+.day .heart {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 20px;
 }
 
-.day.today {
-  border: 2px solid var(--pink);
-  background: #fff3f4;
+/* Tamaños */
+
+.size-small {
+  grid-column: span 1;
+  grid-row: span 1;
 }
 
-footer {
-  text-align: center;
+.size-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.size-tall {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+.size-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Colores y giros */
+
+.color-1 {
+  background: #f6dfe1;
+  transform: rotate(-2deg);
+}
+
+.color-2 {
+  background: #fffdf8;
+  transform: rotate(1.5deg);
+}
+
+.color-3 {
+  background: #e9b7c1;
+  color: #713e4b;
+}
+
+.color-4 {
+  background: #a83249;
+  color: #fff7eb;
+  transform: rotate(1.5deg);
+}
+
+.color-5 {
+  background: #ead8c2;
+  transform: rotate(-1deg);
+}
+
+.day:nth-child(3n) {
+  border-radius: 2px 7px 3px 5px;
+}
+
+.day:nth-child(4n) {
+  border-radius: 5px 2px 7px 3px;
+}
+
+.day:nth-child(5n) {
+  clip-path: polygon(1% 2%, 98% 0, 100% 97%, 2% 100%);
+}
+
+/* LA ÚNICA CASILLA ESPECIAL: 24 */
+
+.day.day-24 {
+  grid-column: span 2;
+  grid-row: span 3;
+  background: var(--cherry);
+  color: #fff8ee;
+  transform: rotate(-1deg);
   padding: 20px;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #a47d84;
 }
+
+.day-24 .number {
+  font-size: 65px;
+}
+
+.day-24 .small-note {
+  font-size: 23px;
+}
+
+/* PAPEL RASGADO */
+
+.day.tearing {
+  animation: tearAway .65s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes tearAway {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  35% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) rotate(8deg) scale(.9);
+    clip-path: polygon(0 0,100% 12%,85% 50%,100% 100%,0 90%,12% 50%);
+  }
+}
+
+/* MODAL */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
+  background: #48232edb;
   z-index: 10;
-  background: #4a303b99;
-  padding: 18px;
   align-items: center;
   justify-content: center;
+  padding: 18px;
 }
 
-.modal.show { display: flex; }
+.modal.show {
+  display: flex;
+  animation: fadeIn .3s ease;
+}
 
-.modal-content {
-  background: var(--cream);
-  border-radius: 23px;
-  max-width: 440px;
-  width: 100%;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-paper {
+  background: var(--paper);
+  background-image: radial-gradient(#d9b8a0 0.5px, transparent 0.5px);
+  background-size: 12px 12px;
+  width: min(430px, 100%);
   padding: 35px 25px;
   text-align: center;
+  box-shadow: 0 15px 50px #0003;
   position: relative;
-  box-shadow: 0 15px 50px #39232c44;
-  animation: appear .3s ease;
+  transform: rotate(-1deg);
+  animation: appear .4s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(20px) rotate(-3deg); }
+  to { transform: translateY(0) rotate(-1deg); }
 }
 
-.modal-content h2 {
+.modal-day {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: var(--cherry);
+}
+
+.modal-paper h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 30px;
   font-weight: 500;
+  font-size: 28px;
 }
 
-.modal-content p {
+.modal-message {
   line-height: 1.8;
+  font-size: 14px;
   white-space: pre-line;
 }
 
 .close {
-  position: absolute;
-  right: 18px;
-  top: 12px;
+  margin-top: 22px;
   border: 0;
-  background: none;
-  font-size: 25px;
-  color: var(--dark);
+  padding: 11px 25px;
+  border-radius: 30px;
+  background: var(--cherry);
+  color: white;
   cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.modal-heart { font-size: 35px; }
+footer {
+  text-align: center;
+  padding: 45px 10px 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: var(--cherry);
+}
 
-@media(max-width: 500px) {
-  .calendar { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .day { min-height: 105px; }
-  .day .number { font-size: 30px; }
+/* MÓVIL */
+
+@media (max-width: 650px) {
+  header {
+    padding-top: 30px;
+  }
+
+  .calendar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 90px;
+    gap: 12px;
+  }
+
+  .day .number {
+    font-size: 27px;
+  }
+
+  .day-24 .number {
+    font-size: 54px;
+  }
+
+  .day-24 .small-note {
+    font-size: 19px;
+  }
+
+  .photo-placeholder {
+    min-height: 220px;
+  }
 }
 </style>
 </head>
+
 <body>
+<div class="page">
 
 <header>
-  <div class="heart">♡</div>
-  <h1>24 días para ti</h1>
-  <div class="subtitle">UN DICIEMBRE MUY NUESTRO · 2026</div>
+  <div class="eyebrow">DICIEMBRE · 2026</div>
+  <h1>Nuestro pequeño diciembre</h1>
+  <div class="subtitle">24 días llenos de nosotros ♡</div>
+
+  <div class="polaroid">
+    <div class="photo-placeholder">
+      Aquí irá nuestra foto favorita ♡
+    </div>
+    <div class="polaroid-caption">
+      Tú y yo, siempre.
+    </div>
+  </div>
+
+  <p class="intro">
+    He preparado algo muy especial para ti.
+    Cada día esconde un pequeño trocito de nosotros.
+    Abre cada papel, descubre lo que hay debajo
+    y disfruta de nuestro diciembre.
+  </p>
 </header>
 
-<div class="intro">
-  «He preparado algo para ti. Una pequeña sorpresa cada día,
-  para recordarte lo especial que eres para mí.»
-</div>
+<h2 class="section-title">Un recuerdo para cada día</h2>
+<p class="section-note">24 PAPELITOS · 24 SORPRESAS · NOSOTROS</p>
 
 <main class="calendar" id="calendar"></main>
 
 <footer>
-  Hecho con muchísimo amor, solamente para ti ♡
+  Con todo mi amor, para ti. ♡
 </footer>
 
-<div class="modal" id="modal" onclick="closeOutside(event)">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
-    <div class="modal-heart">♡</div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-paper">
+    <div class="modal-day" id="modalDay"></div>
     <h2 id="modalTitle"></h2>
-    <p id="modalText"></p>
+    <div class="modal-message" id="modalMessage"></div>
+    <button class="close" onclick="closeModal()">Cerrar ♡</button>
   </div>
 </div>
 
 <script>
-const year = 2026;
-
-// Cambia a false antes de compartir la web.
-// En modo prueba puedes abrir todos los días.
 const MODO_PRUEBA = true;
 
+// Cuando terminemos el calendario y quieras compartirlo,
+// cambia MODO_PRUEBA a false para activar las fechas.
+
 const surprises = [
-  ["Una pequeña bienvenida", "Empieza diciembre y quería recordarte que eres una de las personas más especiales de mi vida. ❤️"],
-  ["Un recuerdo nuestro", "Aquí añadiremos una de nuestras fotografías favoritas y la historia que hay detrás."],
-  ["10 cosas que adoro de ti", "Tu sonrisa, tu forma de ser, cómo me haces sentir... ¡Y todavía quedan muchísimas más!"],
-  ["Nuestra canción", "Aquí pondremos esa canción que siempre me recuerda a nosotros."],
-  ["Un vale especial", "Vale por una cita sorpresa organizada por mí. ¡Tú solo tienes que disfrutar!"],
-  ["Una carta para ti", "Hoy quiero dedicarte unas palabras que salen directamente de mi corazón."],
-  ["¿Cuánto me conoces?", "Hoy toca un pequeño juego sobre nuestra relación. ¡A ver cuántas aciertas!"],
-  ["Nuestro viaje", "Un espacio para recordar nuestras aventuras y todos esos momentos que vivimos juntos."],
-  ["Una razón más", "Porque contigo hasta los días más normales se convierten en especiales."],
-  ["Un reto para dos", "Hoy tenemos una misión: hacer algo juntos que nos haga reír muchísimo."],
-  ["Una foto especial", "Una imagen, mil recuerdos y una persona con la que quiero seguir creando muchos más."],
-  ["Cuando me eches de menos", "Cierra los ojos un momento e imagina que te estoy dando un abrazo enorme."],
-  ["Nuestro futuro", "Todavía nos quedan tantos lugares por conocer, planes por cumplir y aventuras por vivir."],
-  ["Un pequeño test", "¿Recuerdas cuál fue nuestra primera...? ¡Hoy toca poner a prueba tu memoria!"],
-  ["Mi parte favorita", "Mi parte favorita de cualquier día es saber que te tengo en mi vida."],
-  ["Un mensaje secreto", "Hay cosas que nunca me cansaré de decirte: te quiero muchísimo."],
-  ["Playlist nuestra", "Hoy te regalo una selección de canciones que me hacen pensar en ti."],
-  ["Una cita pendiente", "Tenemos una nueva cita pendiente. ¡Pronto descubrirás cuál!"],
-  ["Lo que admiro de ti", "Admiro tus sueños, tus ganas y esa forma tan tuya de ver el mundo."],
-  ["Un recuerdo divertido", "Hoy toca recordar alguna de nuestras tonterías y reírnos otra vez."],
-  ["Una carta para tu yo del futuro", "Espero que cuando leas esto sigamos cumpliendo sueños juntos."],
-  ["24 motivos", "Podría escribir muchísimos más, pero hoy te dejo 24 motivos por los que eres tan importante."],
-  ["Ya casi estamos", "Mañana llega una sorpresa muy especial. Gracias por abrir una ventanita cada día."],
-  ["Mi regalo más especial", "Feliz Navidad, mi amor. Mi deseo es seguir compartiendo contigo muchísimos diciembres. Te quiero. ❤️"]
+  ["Un comienzo", "Hoy empieza nuestro pequeño diciembre. Y no se me ocurre nadie mejor con quien compartirlo."],
+  ["Una razón", "Una de las cosas que más me gustan de ti es tu manera de hacerme sonreír."],
+  ["Nuestro recuerdo", "Aquí añadiremos una fotografía de uno de nuestros momentos favoritos."],
+  ["Una canción", "Hoy toca escuchar una canción que me recuerda muchísimo a nosotros."],
+  ["Un abrazo", "Vale por un abrazo de esos que hacen que todo lo demás desaparezca."],
+  ["Una aventura", "Tenemos muchísimos lugares por descubrir. Y quiero descubrirlos contigo."],
+  ["Una carta", "Hoy quiero recordarte lo muchísimo que significas para mí."],
+  ["Una sonrisa", "Tu sonrisa es uno de mis lugares favoritos."],
+  ["Un momento", "Aquí guardaremos un vídeo o recuerdo especial de los dos."],
+  ["Un reto", "Hoy tenemos una misión: hacer algo juntos que nos haga reír."],
+  ["Un detalle", "No hace falta una ocasión especial para recordarte que te quiero."],
+  ["Nuestro viaje", "Un recuerdo de nuestras aventuras juntos, de Francia y de todo lo que vendrá."],
+  ["Una promesa", "Quiero seguir creando recuerdos contigo, incluso los más sencillos."],
+  ["Un secreto", "Hoy toca contarnos algo que todavía no sepamos el uno del otro."],
+  ["Una foto", "Una fotografía que merece quedarse guardada para siempre."],
+  ["Un plan", "Hoy toca pensar en una próxima aventura para los dos."],
+  ["Un gracias", "Gracias por estar, por cuidarme y por ser parte de mi vida."],
+  ["Una canción", "Esta canción tiene un poquito de nosotros."],
+  ["Un deseo", "Ojalá nos queden miles de diciembres juntos."],
+  ["Una cita", "Hoy tenemos una cita especial, aunque sea desde casa."],
+  ["Un recuerdo favorito", "Uno de esos momentos que repetiría una y mil veces."],
+  ["Un futuro", "Me hace ilusión imaginar todas las cosas que todavía nos quedan por vivir."],
+  ["Casi Navidad", "Ya queda poquito para Navidad, pero mi regalo favorito eres tú."],
+  ["Feliz Navidad", "Mi deseo es seguir compartiendo la vida contigo. Te quiero muchísimo. ♡"]
 ];
 
-const icons = ["🎁","📸","💌","🎵","🎟️","💗","🎮","✈️","🌷","✨","📷","🫂","🌍","❓","❤️","🔐","🎧","🥂","⭐","😂","💭","💕","🎄","🎁"];
+// Cinco tamaños diferentes.
+// El día 24 tiene un tamaño exclusivo y más grande.
+
+const sizes = [
+  "size-small", "size-wide", "size-tall",
+  "size-small", "size-wide", "size-small",
+  "size-tall", "size-small", "size-wide",
+  "size-small", "size-tall", "size-small",
+  "size-wide", "size-small", "size-tall",
+  "size-small", "size-wide", "size-small",
+  "size-tall", "size-small", "size-wide",
+  "size-small", "size-tall", "day-24"
+];
+
+const colors = [
+  "color-1", "color-2", "color-3",
+  "color-4", "color-5"
+];
+
+const notes = [
+  "un poquito de amor",
+  "para nosotros",
+  "un recuerdo",
+  "solo para ti",
+  "con cariño"
+];
 
 const calendar = document.getElementById("calendar");
-const today = new Date();
-const currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-const start = new Date(year, 11, 1);
 
-surprises.forEach((surprise, index) => {
-  const number = index + 1;
-  const unlockDate = new Date(year, 11, number);
-  const unlocked = MODO_PRUEBA || currentDate >= unlockDate;
-
+for (let i = 1; i <= 24; i++) {
   const button = document.createElement("button");
-  button.className = "day";
-  button.disabled = !unlocked;
 
-  if (currentDate.getTime() === unlockDate.getTime()) {
-    button.classList.add("today");
-  }
+  button.className = "day " +
+    (i === 24 ? "day-24" : sizes[i-1]) +
+    " " + colors[(i-1) % colors.length];
+
+  const note = i === 24 ? "Nuestro último regalo ♡" : notes[(i-1) % notes.length];
 
   button.innerHTML = `
-    <span class="symbol">${unlocked ? icons[index] : "🔒"}</span>
-    <span class="number">${String(number).padStart(2,"0")}</span>
-    <small>${unlocked ? "Abrir" : "Próximamente"}</small>
+    <span class="number">${i}</span>
+    <span class="small-note">${note}</span>
+    <span class="heart">♡</span>
   `;
 
-  button.addEventListener("click", () => {
-    document.getElementById("modalTitle").textContent = surprise[0];
-    document.getElementById("modalText").textContent = surprise[1];
-    document.getElementById("modal").classList.add("show");
-  });
+  button.addEventListener("click", () => openDay(i, button));
 
   calendar.appendChild(button);
-});
+}
+
+function openDay(day, button) {
+  const today = new Date();
+  const currentDate = new Date(2026, 11, day);
+  today.setHours(0,0,0,0);
+
+  if (!MODO_PRUEBA && today < currentDate) {
+    alert("¡Todavía no! Este papelito tiene que esperar a su día ♡");
+    return;
+  }
+
+  if (button.classList.contains("tearing")) return;
+
+  button.classList.add("tearing");
+
+  setTimeout(() => {
+    document.getElementById("modalDay").textContent =
+      "DÍA " + day + " DE DICIEMBRE";
+
+    document.getElementById("modalTitle").textContent =
+      surprises[day-1][0];
+
+    document.getElementById("modalMessage").textContent =
+      surprises[day-1][1];
+
+    document.getElementById("modal").classList.add("show");
+  }, 620);
+}
 
 function closeModal() {
   document.getElementById("modal").classList.remove("show");
 }
 
-function closeOutside(event) {
-  if (event.target.id === "modal") closeModal();
-}
+document.getElementById("modal").addEventListener("click", function(event) {
+  if (event.target === this) closeModal();
+});
 </script>
+
 </body>
 </html>
-  
