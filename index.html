@@ -7,484 +7,411 @@
 <title>Nuestro pequeño diciembre ♡</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 :root {
-  --cream:#fff7eb;
-  --paper:#fffdf8;
-  --pink:#e8b3bd;
-  --light-pink:#f7dfe1;
-  --rose:#ce8495;
-  --cherry:#a52e48;
-  --dark:#70434c;
-  --beige:#ead8c2;
+  --cream: #fff5e9;
+  --pink: #e9b9c5;
+  --rose: #d98da4;
+  --cherry: #9e304b;
+  --beige: #e8d2b9;
+  --ink: #613b43;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  color:var(--dark);
-  font-family:'DM Sans',sans-serif;
-  background-color:var(--cream);
-  background-image:radial-gradient(#d9b8a0 .6px,transparent .6px);
-  background-size:13px 13px;
-  min-height:100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #f9dce1 0, transparent 28%),
+    radial-gradient(circle at 90% 40%, #f5dfcf 0, transparent 30%),
+    #fff5eb;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 
 .page {
-  width:min(1050px,94%);
-  margin:auto;
-  padding-bottom:60px;
+  position: relative;
+  z-index: 1;
+  width: min(1050px, 94%);
+  margin: auto;
+  padding: 38px 0 65px;
 }
 
-/* PORTADA */
-
-header {
-  text-align:center;
-  padding:45px 12px 20px;
+.cover {
+  text-align: center;
+  margin-bottom: 48px;
 }
 
 .eyebrow {
-  color:var(--cherry);
-  letter-spacing:3px;
-  font-size:10px;
-  font-weight:700;
+  color: var(--cherry);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
 }
 
 h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(38px,7vw,65px);
-  font-weight:500;
-  margin:12px 0 5px;
-  color:var(--cherry);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 66px);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+  color: #8d3c54;
 }
 
 .subtitle {
-  font-family:'Caveat',cursive;
-  font-size:25px;
-  margin:5px 0 22px;
-  color:#a56d76;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  margin: 13px 0 26px;
+  color: #a56d78;
 }
 
 .polaroid {
-  width:min(340px,82%);
-  background:white;
-  padding:12px 12px 20px;
-  margin:22px auto 30px;
-  box-shadow:0 8px 22px #70434c20;
-  transform:rotate(-2deg);
-  position:relative;
+  width: min(290px, 78%);
+  margin: 0 auto;
+  padding: 11px 11px 35px;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px #8d4a4a24;
+  transform: rotate(-2deg);
+  position: relative;
 }
 
 .polaroid::before {
-  content:"";
-  position:absolute;
-  width:85px;
-  height:23px;
-  background:#e9c9b5b8;
-  top:-11px;
-  left:37%;
-  transform:rotate(4deg);
-  z-index:2;
+  content: "";
+  position: absolute;
+  width: 75px;
+  height: 20px;
+  top: -9px;
+  left: 36%;
+  background: #e5a9b5b8;
+  transform: rotate(3deg);
+  z-index: 2;
 }
 
 .photo-placeholder {
-  min-height:260px;
-  background:linear-gradient(145deg,#f8e5e3,#ead0c4);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-  color:#a66d77;
-  font-family:'Caveat',cursive;
-  font-size:24px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, #f1d5d3, #e6b9c1, #d8a2aa);
+  display: grid;
+  place-items: center;
+  color: #fffaf4;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .polaroid-caption {
-  font-family:'Caveat',cursive;
-  text-align:center;
-  font-size:25px;
-  padding-top:12px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  margin-top: 13px;
 }
 
 .intro {
-  max-width:470px;
-  margin:0 auto 30px;
-  line-height:1.8;
-  font-size:13px;
+  max-width: 470px;
+  margin: 30px auto 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #8e6670;
 }
 
-/* CALENDARIO */
-
 .section-title {
-  text-align:center;
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  font-weight:500;
-  margin:35px 0 7px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #913f56;
+  margin: 0 0 9px;
 }
 
 .section-note {
-  text-align:center;
-  font-size:11px;
-  letter-spacing:1px;
-  margin-bottom:28px;
-  color:#a77c7d;
+  text-align: center;
+  font-size: 12px;
+  color: #a77c82;
+  margin: 0 0 30px;
 }
 
 .calendar {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  grid-auto-rows:85px;
-  grid-auto-flow:row dense;
-  gap:17px;
-  align-items:stretch;
-  padding:10px 5px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 105px;
+  grid-auto-flow: dense;
+  gap: 13px;
+  align-items: stretch;
 }
-
-/* TARJETAS */
 
 .day {
-  position:relative;
-  border:0;
-  padding:0;
-  min-width:0;
-  overflow:visible;
-  cursor:pointer;
-  background:transparent;
-  color:var(--dark);
-  font-family:'Caveat',cursive;
-  transition:filter .25s;
-  isolation:isolate;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  isolation: isolate;
+  filter: drop-shadow(2px 5px 5px #8d4a4a20);
+  transition: transform .25s ease, filter .25s ease;
 }
 
-.day:hover {
-  filter:drop-shadow(3px 6px 5px #70434c30);
-  z-index:3;
+.day:hover:not(.opened) {
+  transform: translateY(-4px) rotate(1deg);
+  filter: drop-shadow(3px 8px 7px #8d4a4a2d);
 }
 
-.day-inner {
-  position:absolute;
-  inset:0;
-  overflow:visible;
+.day:focus-visible {
+  outline: 3px dashed var(--cherry);
+  outline-offset: 4px;
 }
 
-/* LO QUE SE VE DEBAJO DEL PAPEL */
-
-.underlay {
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  border:1px dashed #b77c7c80;
-  background:#fffaf0;
-  color:var(--cherry);
-  box-shadow:inset 0 0 15px #e8c5bd55;
-}
-
-.underlay-number {
-  font-size:32px;
-  font-weight:700;
-}
-
-.underlay-note {
-  font-size:16px;
-}
-
-.underlay-heart {
-  font-size:19px;
-  position:absolute;
-  bottom:6px;
-  right:9px;
-}
-
-/* DOS MITADES DEL PAPEL */
-
-.paper-half {
-  position:absolute;
-  top:0;
-  bottom:0;
-  width:54%;
-  z-index:2;
-  transition:transform 1s cubic-bezier(.2,.8,.2,1),
-             opacity .8s ease;
-  background:var(--card-color);
-  box-shadow:2px 4px 8px #70434c20;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  backface-visibility:hidden;
-}
-
-.paper-left {
-  left:0;
-  clip-path:polygon(0 0,100% 3%,92% 16%,100% 28%,89% 43%,100% 58%,91% 76%,100% 100%,0 100%);
-}
-
-.paper-right {
-  right:0;
-  clip-path:polygon(0 3%,100% 0,100% 100%,0 100%,10% 80%,0 63%,11% 47%,0 29%,10% 15%);
-}
-
-.paper-number {
-  font-size:32px;
-  font-weight:700;
-  text-shadow:0 1px 2px #ffffff55;
-}
-
-.paper-left .paper-number {
-  transform:translateX(12px);
-}
-
-.paper-right .paper-number {
-  transform:translateX(-12px);
-}
-
-/* TAMAÑOS */
-
-.size-small {
-  grid-column:span 1;
-  grid-row:span 1;
-}
-
-.size-wide {
-  grid-column:span 2;
-  grid-row:span 1;
-}
-
-.size-tall {
-  grid-column:span 1;
-  grid-row:span 2;
-}
-
-.size-large {
-  grid-column:span 2;
-  grid-row:span 2;
-}
-
-/* CINCO COLORES */
-
-.color-1 { --card-color:#f6dfe1; }
-.color-2 { --card-color:#fffdf8; }
-.color-3 { --card-color:#e9b7c1; }
-.color-4 { --card-color:#a83249; }
-.color-5 { --card-color:#ead8c2; }
-
-.color-4 .paper-number {
-  color:#fff8ee;
-}
-
-/* FORMAS IRREGULARES */
-
-.day:nth-child(3n) .paper-half {
-  filter:brightness(.99);
-}
-
-.day:nth-child(4n) .day-inner {
-  transform:rotate(1.5deg);
-}
-
-.day:nth-child(5n) .day-inner {
-  transform:rotate(-2deg);
-}
-
-/* EL DÍA 24: PROTAGONISTA */
+.day.size-1 { grid-column: span 1; grid-row: span 1; }
+.day.size-2 { grid-column: span 2; grid-row: span 1; }
+.day.size-3 { grid-column: span 1; grid-row: span 2; }
+.day.size-4 { grid-column: span 2; grid-row: span 2; }
 
 .day.day-24 {
-  grid-column:2 / span 2;
-  grid-row:4 / span 2;
-  z-index:1;
+  grid-column: span 2;
+  grid-row: span 2;
+  z-index: 2;
 }
 
-.day-24 .underlay-number {
-  font-size:65px;
+.day-paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--paper);
+  transform: rotate(var(--tilt));
+  box-shadow: inset 0 0 0 1px #ffffff70;
 }
 
-.day-24 .underlay-note {
-  font-size:22px;
-}
-
-.day-24 .paper-number {
-  font-size:60px;
-}
-
-.day-24 .paper-left,
-.day-24 .paper-right {
-  background:var(--cherry);
-  color:#fff8ee;
-}
-
-/* ANIMACIÓN DE PAPEL ROTO */
-
-.day.opened .paper-left {
-  transform:translateX(-76%) rotate(-13deg) translateY(-7px);
-}
-
-.day.opened .paper-right {
-  transform:translateX(76%) rotate(13deg) translateY(7px);
-}
-
-/* BORDES RASGADOS Y RESTOS VISIBLES */
-
-.day.opened .paper-half {
-  opacity:1;
-  box-shadow:2px 5px 7px #70434c30;
-}
-
-.day.opened {
-  cursor:pointer;
-}
-
-.day.opened .underlay {
-  background:#fff9f0;
-}
-
-.day.opened .underlay::after {
-  content:"ABIERTO ♡";
-  position:absolute;
-  top:7px;
-  font-family:'DM Sans',sans-serif;
-  font-size:8px;
-  letter-spacing:1px;
-  color:#b47c80;
-}
-
-.day.opened .paper-left::after,
-.day.opened .paper-right::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    0deg,
-    transparent 0 8px,
-    #ffffff22 9px 10px
+.day-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image: repeating-linear-gradient(
+    0deg, transparent 0 5px, #ffffff35 6px, transparent 7px
   );
-  pointer-events:none;
 }
 
-.day.opening {
-  pointer-events:none;
+.day-paper::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 12px;
+  top: -2px;
+  right: 12px;
+  background: #fff4dfb8;
+  transform: rotate(7deg);
+  opacity: .8;
 }
 
-/* MODAL */
-
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#48232edb;
-  z-index:10;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+.paper-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.modal.show {
-  display:flex;
-  animation:fadeIn .3s ease;
+.paper-rect {
+  fill: var(--paper);
 }
 
-@keyframes fadeIn {
-  from { opacity:0; }
-  to { opacity:1; }
+.hole-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.012);
+  transition: transform 1.25s cubic-bezier(.2,.8,.2,1);
 }
 
-.modal-paper {
-  background-color:var(--paper);
-  background-image:radial-gradient(#d9b8a0 .5px,transparent .5px);
-  background-size:12px 12px;
-  width:min(430px,100%);
-  padding:35px 25px;
-  text-align:center;
-  box-shadow:0 15px 50px #0003;
-  position:relative;
-  transform:rotate(-1deg);
-  animation:appear .4s ease;
+.tear-outline {
+  fill: none;
+  stroke: #a96d63;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.012);
+  transition:
+    transform 1.25s cubic-bezier(.2,.8,.2,1),
+    opacity .3s ease;
 }
 
-@keyframes appear {
-  from { transform:translateY(20px) rotate(-3deg); }
-  to { transform:translateY(0) rotate(-1deg); }
+.reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--under);
+  color: #713e4b;
 }
 
-.modal-day {
-  font-family:'Caveat',cursive;
-  font-size:24px;
-  color:var(--cherry);
+.reveal-emoji {
+  font-size: clamp(18px, 3vw, 29px);
+  margin-bottom: 5px;
 }
 
-.modal-paper h2 {
-  font-family:'Playfair Display',serif;
-  font-weight:500;
-  font-size:28px;
+.reveal-message {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10px, 1.5vw, 15px);
+  line-height: 1.25;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
-.modal-message {
-  line-height:1.8;
-  font-size:14px;
-  white-space:pre-line;
+.reveal img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
 }
 
-.close {
-  margin-top:22px;
-  border:0;
-  padding:11px 25px;
-  border-radius:30px;
-  background:var(--cherry);
-  color:white;
-  cursor:pointer;
-  font-family:'DM Sans',sans-serif;
+.day-number {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 3vw, 35px);
+  color: var(--number);
+  text-shadow: 0 1px 0 #fff8;
+  transition: all .4s ease;
+  pointer-events: none;
 }
 
-footer {
-  text-align:center;
-  padding:45px 10px 10px;
-  font-family:'Caveat',cursive;
-  font-size:23px;
-  color:var(--cherry);
+.day-24 .day-number {
+  font-size: clamp(38px, 5vw, 57px);
 }
 
-/* MÓVIL */
+.day-label {
+  position: absolute;
+  z-index: 5;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--number);
+  opacity: .75;
+  pointer-events: none;
+}
 
-@media(max-width:650px) {
-  header { padding-top:30px; }
+.opened .day-paper {
+  background: transparent;
+}
 
+.opened .hole-shape {
+  transform: scale(1);
+}
+
+.opened .tear-outline {
+  transform: scale(1);
+  opacity: .75;
+}
+
+.opened .day-number {
+  top: 6px;
+  left: 7px;
+  transform: none;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  background: #fff9eddb;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px #00000018;
+}
+
+.opened .day-label {
+  display: none;
+}
+
+.opening {
+  pointer-events: none;
+}
+
+.opened {
+  cursor: default;
+}
+
+.heart-decoration {
+  text-align: center;
+  color: #c97d91;
+  font-size: 20px;
+  margin: 35px 0 12px;
+}
+
+.footer {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #a4777e;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* Adaptación a móvil */
+@media (max-width: 650px) {
+  .page { width: 93%; padding-top: 27px; }
+  .cover { margin-bottom: 38px; }
   .calendar {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-auto-rows:90px;
-    gap:14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 100px;
+    gap: 10px;
   }
-
-  .day.day-24 {
-    grid-column:1 / span 2;
-    grid-row:7 / span 2;
+  .day.size-2 { grid-column: span 2; }
+  .day.size-3 { grid-column: span 1; grid-row: span 2; }
+  .day.size-4, .day.day-24 {
+    grid-column: span 2;
+    grid-row: span 2;
   }
-
-  .day-24 .underlay-number {
-    font-size:54px;
-  }
-
-  .day-24 .underlay-note {
-    font-size:19px;
-  }
-
-  .day-24 .paper-number {
-    font-size:52px;
-  }
-
-  .photo-placeholder {
-    min-height:220px;
-  }
+  .day-number { font-size: 27px; }
+  .day-24 .day-number { font-size: 43px; }
+  .reveal { padding: 5px; }
+  .reveal-message { font-size: 11px; }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  .paper-half {
-    transition-duration:.1s;
-  }
+@media (max-width: 360px) {
+  .calendar { grid-auto-rows: 88px; gap: 8px; }
+  .reveal-message { font-size: 9px; }
 }
 </style>
 </head>
@@ -492,230 +419,310 @@ footer {
 <body>
 <div class="page">
 
-<header>
-  <div class="eyebrow">DICIEMBRE · 2026</div>
-  <h1>Nuestro pequeño diciembre</h1>
-  <div class="subtitle">24 días llenos de nosotros ♡</div>
+  <header class="cover">
+    <div class="eyebrow">Diciembre · 2026</div>
+    <h1>Nuestro pequeño<br>diciembre</h1>
+    <p class="subtitle">24 días, 24 pequeñas sorpresas ♡</p>
 
-  <div class="polaroid">
-    <div class="photo-placeholder">
-      Aquí irá nuestra foto favorita ♡
+    <div class="polaroid">
+      <div class="photo-placeholder" id="coverPhoto">
+        Aquí irá nuestra foto ♡
+      </div>
+      <div class="polaroid-caption">tú y yo, siempre</div>
     </div>
-    <div class="polaroid-caption">Tú y yo, siempre.</div>
-  </div>
 
-  <p class="intro">
-    He preparado algo muy especial para ti.
-    Cada día esconde un pequeño trocito de nosotros.
-    Busca tu papelito, rómpelo y descubre lo que hay debajo.
-  </p>
-</header>
+    <p class="intro">
+      He preparado un pequeño rincón lleno de recuerdos,
+      sorpresas y cositas para ti. Cada día esconde algo.
+      Solo tienes que romper el papel y descubrirlo.
+    </p>
+  </header>
 
-<h2 class="section-title">Un recuerdo para cada día</h2>
-<p class="section-note">24 PAPELITOS · 24 SORPRESAS · NOSOTROS</p>
+  <main>
+    <h2 class="section-title">Abre una casilla...</h2>
+    <p class="section-note">Cada papel esconde una pequeña sorpresa para ti</p>
 
-<main class="calendar" id="calendar"></main>
+    <div class="calendar" id="calendar"></div>
+  </main>
 
-<footer>Con todo mi amor, para ti. ♡</footer>
-</div>
+  <div class="heart-decoration">♡ &nbsp; ♡ &nbsp; ♡</div>
+  <div class="footer">Con todo mi amor, para ti.</div>
 
-<div class="modal" id="modal">
-  <div class="modal-paper">
-    <div class="modal-day" id="modalDay"></div>
-    <h2 id="modalTitle"></h2>
-    <div class="modal-message" id="modalMessage"></div>
-    <button class="close" onclick="closeModal()">Cerrar ♡</button>
-  </div>
 </div>
 
 <script>
+/* ------------------------------------------------
+   CONFIGURACIÓN
+------------------------------------------------- */
+
+// Déjalo en true mientras preparas y pruebas el calendario.
+// Cuando llegue diciembre, cambia a false.
 const MODO_PRUEBA = true;
+
+// Puedes poner aquí el enlace directo a una foto vuestra.
+// Déjalo vacío si todavía no quieres añadirla.
+const FOTO_PORTADA = "";
+
+// IMPORTANTE: mantenemos la clave anterior para conservar
+// las casillas que ya habías abierto.
 const STORAGE_KEY = "nuestroPequenoDiciembre2026_abiertos";
 
-// Las sorpresas de ejemplo se personalizarán más adelante.
-const surprises = [
-  ["Un comienzo", "Hoy empieza nuestro pequeño diciembre. Y no se me ocurre nadie mejor con quien compartirlo."],
-  ["Una razón", "Una de las cosas que más me gustan de ti es tu manera de hacerme sonreír."],
-  ["Nuestro recuerdo", "Aquí añadiremos una fotografía de uno de nuestros momentos favoritos."],
-  ["Una canción", "Hoy toca escuchar una canción que me recuerda muchísimo a nosotros."],
-  ["Un abrazo", "Vale por un abrazo de esos que hacen que todo lo demás desaparezca."],
-  ["Una aventura", "Tenemos muchísimos lugares por descubrir. Y quiero descubrirlos contigo."],
-  ["Una carta", "Hoy quiero recordarte lo muchísimo que significas para mí."],
-  ["Una sonrisa", "Tu sonrisa es uno de mis lugares favoritos."],
-  ["Un momento", "Aquí guardaremos un vídeo o recuerdo especial de los dos."],
-  ["Un reto", "Hoy tenemos una misión: hacer algo juntos que nos haga reír."],
-  ["Un detalle", "No hace falta una ocasión especial para recordarte que te quiero."],
-  ["Nuestro viaje", "Un recuerdo de nuestras aventuras juntos, de Francia y de todo lo que vendrá."],
-  ["Una promesa", "Quiero seguir creando recuerdos contigo, incluso los más sencillos."],
-  ["Un secreto", "Hoy toca contarnos algo que todavía no sepamos el uno del otro."],
-  ["Una foto", "Una fotografía que merece quedarse guardada para siempre."],
-  ["Un plan", "Hoy toca pensar en una próxima aventura para los dos."],
-  ["Un gracias", "Gracias por estar, por cuidarme y por ser parte de mi vida."],
-  ["Una canción", "Esta canción tiene un poquito de nosotros."],
-  ["Un deseo", "Ojalá nos queden miles de diciembres juntos."],
-  ["Una cita", "Hoy tenemos una cita especial, aunque sea desde casa."],
-  ["Un recuerdo favorito", "Uno de esos momentos que repetiría una y mil veces."],
-  ["Un futuro", "Me hace ilusión imaginar todas las cosas que todavía nos quedan por vivir."],
-  ["Casi Navidad", "Ya queda poquito para Navidad, pero mi regalo favorito eres tú."],
-  ["Feliz Navidad", "Mi deseo es seguir compartiendo la vida contigo. Te quiero muchísimo. ♡"]
+
+/* ------------------------------------------------
+   TUS 24 SORPRESAS
+   Cambia los textos cuando quieras.
+   "mensaje" es lo que se verá debajo del agujero.
+   "emoji" es el dibujito que acompañará el mensaje.
+   "imagen" puede ser un enlace a una foto.
+------------------------------------------------- */
+
+const sorpresas = {
+  1:  { emoji: "♡", mensaje: "Un beso que te debo", imagen: "" },
+  2:  { emoji: "📸", mensaje: "Un recuerdo nuestro", imagen: "" },
+  3:  { emoji: "💌", mensaje: "Una carta para ti", imagen: "" },
+  4:  { emoji: "✨", mensaje: "Una razón por la que te quiero", imagen: "" },
+  5:  { emoji: "🎵", mensaje: "Nuestra canción", imagen: "" },
+  6:  { emoji: "🍿", mensaje: "Una cita de peli juntos", imagen: "" },
+  7:  { emoji: "❤️", mensaje: "Mi parte favorita eres tú", imagen: "" },
+  8:  { emoji: "📷", mensaje: "Una foto especial", imagen: "" },
+  9:  { emoji: "🧸", mensaje: "Un abrazo muy fuerte", imagen: "" },
+  10: { emoji: "💭", mensaje: "Un plan que quiero hacer contigo", imagen: "" },
+  11: { emoji: "🌷", mensaje: "Gracias por estar conmigo", imagen: "" },
+  12: { emoji: "💗", mensaje: "Mi recuerdo favorito", imagen: "" },
+  13: { emoji: "🎁", mensaje: "Una pequeña sorpresa", imagen: "" },
+  14: { emoji: "🥰", mensaje: "Hoy te toca un mimo", imagen: "" },
+  15: { emoji: "🌙", mensaje: "Una noche para nosotros", imagen: "" },
+  16: { emoji: "💌", mensaje: "Algo que nunca te digo suficiente", imagen: "" },
+  17: { emoji: "📸", mensaje: "Otro trocito de nuestra historia", imagen: "" },
+  18: { emoji: "🍓", mensaje: "Tu capricho favorito", imagen: "" },
+  19: { emoji: "💞", mensaje: "Contigo todo es más bonito", imagen: "" },
+  20: { emoji: "🎬", mensaje: "Un vídeo para recordar", imagen: "" },
+  21: { emoji: "🫶", mensaje: "Mi persona favorita", imagen: "" },
+  22: { emoji: "⭐", mensaje: "Ojalá vivir mil cosas más contigo", imagen: "" },
+  23: { emoji: "❤️", mensaje: "Mañana hay algo especial...", imagen: "" },
+  24: { emoji: "🎄", mensaje: "Feliz Navidad, amor mío. Te quiero.", imagen: "" }
+};
+
+
+/* ------------------------------------------------
+   COLORES Y TAMAÑOS
+------------------------------------------------- */
+
+const papeles = [
+  { paper: "#f0cbd0", under: "#f8e5df", number: "#913f56" },
+  { paper: "#e7aeba", under: "#f6dce0", number: "#8b354c" },
+  { paper: "#a83b54", under: "#f3d1d1", number: "#fff5e9" },
+  { paper: "#f6e8d6", under: "#f9e9d8", number: "#9b5260" },
+  { paper: "#dfbfa8", under: "#f5e1d2", number: "#794c4a" }
 ];
 
-// Distribución variada de tamaños.
-// El 24 tiene una posición y tamaño exclusivos.
-const sizes = [
-  "size-small", "size-wide", "size-tall",
-  "size-small", "size-wide", "size-small",
-  "size-tall", "size-small", "size-wide",
-  "size-small", "size-tall", "size-small",
-  "size-wide", "size-small", "size-tall",
-  "size-small", "size-wide", "size-small",
-  "size-tall", "size-small", "size-wide",
-  "size-small", "size-tall", "day-24"
+// El orden está mezclado para que no aparezcan seguidos.
+const ordenDias = [
+  7, 2, 15, 4, 11, 19,
+  3, 21, 8, 14, 5, 24,
+  10, 1, 18, 6, 22, 12,
+  16, 9, 23, 13, 20, 17
 ];
 
-const colors = [
-  "color-1", "color-2", "color-3",
-  "color-4", "color-5"
+// Cinco tamaños diferentes.
+const tamanos = [
+  "size-1", "size-2", "size-1", "size-3",
+  "size-1", "size-2", "size-1", "size-4",
+  "size-1", "size-3", "size-1", "size-2",
+  "size-1", "size-1", "size-3", "size-2",
+  "size-1", "size-1", "size-2", "size-3",
+  "size-1", "size-2", "size-1", "size-4"
 ];
 
-const notes = [
-  "un poquito de amor",
-  "para nosotros",
-  "un recuerdo",
-  "solo para ti",
-  "con cariño"
-];
+const inclinaciones = [-2.2, 1.5, -1.1, 2.4, -1.8, 1.2];
 
-// Orden mezclado para que no se lea como una cuadrícula normal.
-const shuffledDays = [
-  7, 2, 13, 4, 18, 9,
-  21, 24, 5, 11, 16, 1,
-  14, 3, 22, 8, 19, 6,
-  12, 17, 10, 23, 15, 20
-];
 
-const calendar = document.getElementById("calendar");
+/* ------------------------------------------------
+   GUARDADO DE CASILLAS ABIERTAS
+------------------------------------------------- */
 
 function getOpenedDays() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved : [];
-  } catch (error) {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch (e) {
     return [];
   }
 }
 
 function saveOpenedDay(day) {
   const opened = getOpenedDays();
-
   if (!opened.includes(day)) {
     opened.push(day);
-  }
-
-  try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
-  } catch (error) {
-    console.warn("No se pudo guardar el progreso en este navegador.");
   }
 }
 
-function createDay(day) {
+
+/* ------------------------------------------------
+   CREAR UNA ROTURA DIFERENTE PARA CADA CASILLA
+------------------------------------------------- */
+
+function createTearPath(day) {
+  // Cada día tiene una forma propia y estable.
+  let seed = day * 9301 + 49297;
+
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  const centerX = 47 + random() * 8;
+  const centerY = 45 + random() * 10;
+  const radiusX = 20 + random() * 9;
+  const radiusY = 19 + random() * 10;
+  const points = 23;
+  const coords = [];
+
+  for (let i = 0; i < points; i++) {
+    const angle = (Math.PI * 2 * i) / points;
+    const irregularity = .78 + random() * .42;
+    const x = centerX + Math.cos(angle) * radiusX * irregularity;
+    const y = centerY + Math.sin(angle) * radiusY * irregularity;
+    coords.push([x, y]);
+  }
+
+  return "M " + coords.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L ") + " Z";
+}
+
+
+/* ------------------------------------------------
+   CONSTRUIR EL CALENDARIO
+------------------------------------------------- */
+
+const calendar = document.getElementById("calendar");
+const openedDays = getOpenedDays();
+
+function createDay(day, index) {
+  const color = papeles[(day + 2) % papeles.length];
+  const size = day === 24 ? "size-4" : tamanos[index];
+  const tilt = inclinaciones[(day * 3) % inclinaciones.length];
+  const surprise = sorpresas[day];
+  const path = createTearPath(day);
+  const maskId = "tear-mask-" + day;
+
   const button = document.createElement("button");
-  const size = sizes[day - 1];
-  const color = colors[(day - 1) % colors.length];
-
+  button.className = "day " + size + (day === 24 ? " day-24" : "");
   button.type = "button";
-  button.className = "day " + size + " " + color;
   button.dataset.day = day;
-  button.setAttribute("aria-label", "Abrir día " + day);
+  button.style.setProperty("--paper", color.paper);
+  button.style.setProperty("--under", color.under);
+  button.style.setProperty("--number", color.number);
+  button.style.setProperty("--tilt", tilt + "deg");
+  button.setAttribute("aria-label", "Día " + day);
 
-  button.innerHTML = `
-    <span class="day-inner">
-      <span class="underlay">
-        <span class="underlay-number">${day}</span>
-        <span class="underlay-note">♡</span>
-        <span class="underlay-heart">✧</span>
-      </span>
+  const reveal = document.createElement("div");
+  reveal.className = "reveal";
 
-      <span class="paper-half paper-left">
-        <span class="paper-number">${day}</span>
-      </span>
+  if (surprise.imagen) {
+    const img = document.createElement("img");
+    img.src = surprise.imagen;
+    img.alt = "Sorpresa del día " + day;
+    reveal.appendChild(img);
+  }
 
-      <span class="paper-half paper-right">
-        <span class="paper-number">${day}</span>
-      </span>
-    </span>
+  const emoji = document.createElement("div");
+  emoji.className = "reveal-emoji";
+  emoji.textContent = surprise.emoji;
+
+  const message = document.createElement("div");
+  message.className = "reveal-message";
+  message.textContent = surprise.mensaje;
+
+  reveal.appendChild(emoji);
+  reveal.appendChild(message);
+
+  const paper = document.createElement("div");
+  paper.className = "day-paper";
+
+  paper.innerHTML = `
+    <svg class="paper-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <mask id="${maskId}">
+          <rect x="0" y="0" width="100" height="100" fill="white"/>
+          <path class="hole-shape" d="${path}" fill="black"/>
+        </mask>
+      </defs>
+      <rect class="paper-rect" x="0" y="0" width="100" height="100" mask="url(#${maskId})"/>
+      <path class="tear-outline" d="${path}"/>
+    </svg>
   `;
 
-  if (getOpenedDays().includes(day)) {
+  const number = document.createElement("div");
+  number.className = "day-number";
+  number.textContent = day;
+
+  const label = document.createElement("div");
+  label.className = "day-label";
+  label.textContent = day === 24 ? "para ti ♡" : "ábreme";
+
+  button.appendChild(reveal);
+  button.appendChild(paper);
+  button.appendChild(number);
+  button.appendChild(label);
+
+  if (openedDays.includes(day)) {
     button.classList.add("opened");
   }
 
-  button.addEventListener("click", () => openDay(day, button));
+  button.addEventListener("click", () => openDay(button, day));
 
   return button;
 }
 
-function renderCalendar() {
-  calendar.innerHTML = "";
-
-  shuffledDays.forEach(day => {
-    calendar.appendChild(createDay(day));
-  });
-}
-
-function openDay(day, button) {
-  const today = new Date();
-  const currentDate = new Date(2026, 11, day);
-  today.setHours(0, 0, 0, 0);
-
-  if (!MODO_PRUEBA && today < currentDate) {
-    alert("¡Todavía no! Este papelito tiene que esperar a su día ♡");
-    return;
-  }
-
-  // Si ya estaba abierto, no vuelve a romperse.
-  if (button.classList.contains("opened")) {
-    showSurprise(day);
-    return;
-  }
-
-  // Guardar el día inmediatamente.
-  saveOpenedDay(day);
-
-  // Activar la animación de las dos mitades.
-  button.classList.add("opening");
-
-  setTimeout(() => {
-    button.classList.remove("opening");
-    button.classList.add("opened");
-    showSurprise(day);
-  }, 1050);
-}
-
-function showSurprise(day) {
-  document.getElementById("modalDay").textContent =
-    "DÍA " + day + " DE DICIEMBRE";
-
-  document.getElementById("modalTitle").textContent =
-    surprises[day - 1][0];
-
-  document.getElementById("modalMessage").textContent =
-    surprises[day - 1][1];
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function closeModal() {
-  document.getElementById("modal").classList.remove("show");
-}
-
-document.getElementById("modal").addEventListener("click", function(event) {
-  if (event.target === this) closeModal();
+ordenDias.forEach((day, index) => {
+  calendar.appendChild(createDay(day, index));
 });
 
-renderCalendar();
-</script>
 
+/* ------------------------------------------------
+   ABRIR LA CASILLA
+------------------------------------------------- */
+
+function openDay(button, day) {
+  // Si ya estaba abierta, no repetimos la animación.
+  if (button.classList.contains("opened")) return;
+
+  // Fuera del modo de prueba, solo se abren los días
+  // que ya han llegado en diciembre.
+  if (!MODO_PRUEBA) {
+    const today = new Date();
+    const available = today.getMonth() === 11 && today.getDate() >= day;
+
+    if (!available) {
+      return;
+    }
+  }
+
+  button.classList.add("opening");
+
+  // Guardamos el día para que siga abierto al volver.
+  saveOpenedDay(day);
+
+  // La rotura ocurre dentro del cuadrado.
+  window.setTimeout(() => {
+    button.classList.remove("opening");
+    button.classList.add("opened");
+  }, 80);
+}
+
+
+/* ------------------------------------------------
+   FOTO DE PORTADA
+------------------------------------------------- */
+
+if (FOTO_PORTADA.trim() !== "") {
+  const cover = document.getElementById("coverPhoto");
+  cover.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = FOTO_PORTADA;
+  img.alt = "Nuestra foto";
+  cover.appendChild(img);
+}
+</script>
 </body>
 </html>
