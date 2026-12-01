@@ -185,22 +185,44 @@ clip-path:polygon(
 74% 98%,66% 100%,58% 98%,50% 100%,42% 98%,
 34% 100%,26% 98%,18% 100%,10% 98%,0 100%
 );
-animation:paperOpen .65s ease-out both;
+animation:paperTear .85s cubic-bezier(.2,.75,.25,1) both;
 }
 
-@keyframes paperOpen {
+@keyframes paperTear {
 0% {
 opacity:0;
-transform:scale(.88) rotate(-2deg);
-clip-path:polygon(0 50%,100% 50%,100% 50%,0 50%);
+transform:scale(.96) rotate(-1deg);
+clip-path:polygon(
+0 49%,8% 52%,16% 48%,24% 52%,32% 48%,
+40% 52%,48% 48%,56% 52%,64% 48%,72% 52%,
+80% 48%,88% 52%,100% 49%,
+100% 51%,88% 48%,80% 52%,72% 48%,64% 52%,
+56% 48%,48% 52%,40% 48%,32% 52%,24% 48%,
+16% 52%,8% 48%,0 51%
+);
 }
-55% {
+35% {
 opacity:1;
-transform:scale(1.015) rotate(.4deg);
+transform:scale(1.015) rotate(.5deg);
+clip-path:polygon(
+0 0,8% 3%,16% 0,24% 3%,32% 0,
+40% 3%,48% 0,56% 3%,64% 0,72% 3%,
+80% 0,88% 3%,100% 0,
+100% 100%,88% 97%,80% 100%,72% 97%,
+64% 100%,56% 97%,48% 100%,40% 97%,
+32% 100%,24% 97%,16% 100%,8% 97%,0 100%
+);
 }
 100% {
 opacity:1;
 transform:scale(1) rotate(0);
+clip-path:polygon(
+0 0,7% 2%,14% 0,22% 2%,30% 0,38% 2%,
+46% 0,54% 2%,62% 0,70% 2%,78% 0,86% 2%,
+94% 0,100% 2%,98% 100%,90% 98%,82% 100%,
+74% 98%,66% 100%,58% 98%,50% 100%,42% 98%,
+34% 100%,26% 98%,18% 100%,10% 98%,0 100%
+);
 }
 }
 
@@ -376,8 +398,8 @@ Cada día tienes una pequeña sorpresa esperándote. Abre las casillas poquito a
 </div>
 
 <script>
-const MODO_PRUEBA = true;
 const STORAGE_KEY = "nuestroPequenoDiciembre2026_abiertos";
+const ORDER_KEY = "nuestroPequenoDiciembre2026_orden";
 
 const titles = [
 "Una carta para empezar diciembre",
@@ -613,6 +635,18 @@ let galleryIndex=0;
 let selectedPiece=null;
 let pieces=[];
 
+/* Devuelve el día actual de diciembre de 2026.
+   Fuera de ese mes, no se puede abrir ninguna casilla. */
+function getTodayDay() {
+const now=new Date();
+
+if(now.getFullYear()!==2026 || now.getMonth()!==11) {
+return null;
+}
+
+return now.getDate();
+}
+
 function getOpened() {
 try {
 return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
@@ -623,21 +657,49 @@ return [];
 
 function markOpened(day) {
 let a=getOpened();
+
 if(!a.includes(day)) {
 a.push(day);
 localStorage.setItem(STORAGE_KEY,JSON.stringify(a));
 }
 }
 
+/* Guarda una distribución aleatoria para que no cambie
+   cada vez que se recarga la página. */
+function getRandomOrder() {
+try {
+const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
+
+if(
+Array.isArray(saved) &&
+saved.length===24 &&
+new Set(saved).size===24 &&
+saved.every(n=>Number.isInteger(n)&&n>=1&&n<=24)
+) {
+return saved;
+}
+} catch(e) {}
+
+const order=Array.from({length:24},(_,i)=>i+1);
+
+for(let i=order.length-1;i>0;i--) {
+const j=Math.floor(Math.random()*(i+1));
+[order[i],order[j]]=[order[j],order[i]];
+}
+
+localStorage.setItem(ORDER_KEY,JSON.stringify(order));
+return order;
+}
+
 function createCalendar() {
 const cal=document.getElementById("calendar");
 const opened=getOpened();
+const today=getTodayDay();
+const order=getRandomOrder();
 
-/* ESTA LÍNEA EVITA QUE SE DUPLIQUEN LOS DÍAS */
 cal.innerHTML="";
 
-titles.forEach((name,i)=>{
-let n=i+1;
+order.forEach(n=>{
 let b=document.createElement("button");
 
 b.className="day"+
@@ -645,22 +707,41 @@ b.className="day"+
 ([2,11,20].includes(n)?" wide":"")+
 (opened.includes(n)?" opened":"");
 
-/* POR FUERA SOLO SE MUESTRA EL NÚMERO */
+/* Por fuera solo se muestra el número. */
 b.innerHTML=`<span class="num">${n}</span>`;
 
-b.onclick=()=>showDay(n);
+b.setAttribute("aria-label","Día "+n);
+
+b.onclick=()=>{
+if(today===null) {
+alert("Nuestro calendario estará disponible durante diciembre de 2026. ❤️");
+return;
+}
+
+if(n!==today) {
+alert("¡Un poquito de paciencia, mi niño! ❤️ Hoy solo toca abrir el día "+today+".");
+return;
+}
+
+showDay(n);
+};
+
 cal.appendChild(b);
 });
 }
 
 function showDay(n) {
+const today=getTodayDay();
+
+if(today!==n) return;
+
 const d=content[n];
 const modal=document.getElementById("modalContent");
 galleryIndex=0;
 
 let out="";
 
-/* El día 23 muestra únicamente sus dos documentos */
+/* El día 23 muestra únicamente sus dos documentos. */
 if(n!==23) {
 out=`<div class="eyebrow">Día ${n} · diciembre</div>
 <h2>${titles[n-1]}</h2>`;
@@ -710,6 +791,13 @@ Y así, poquito a poco, vamos construyendo nuestra historia. Todavía nos quedan
 }
 
 modal.innerHTML=out;
+
+/* Reinicia la animación cada vez que se abre una casilla. */
+const modalBox=document.querySelector(".modal");
+modalBox.style.animation="none";
+void modalBox.offsetWidth;
+modalBox.style.animation="paperTear .85s cubic-bezier(.2,.75,.25,1) both";
+
 document.getElementById("overlay").classList.add("show");
 document.body.style.overflow="hidden";
 
