@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro pequeño diciembre ❤️</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
@@ -33,6 +34,7 @@ min-height:100vh;
 }
 
 header {text-align:center;padding:35px 16px 18px}
+
 .eyebrow {
 color:var(--rose);
 letter-spacing:3px;
@@ -108,7 +110,7 @@ clip-path:polygon(
 50% 100%,42% 98%,34% 100%,26% 98%,
 18% 100%,10% 98%,0 100%
 );
-transition:.2s;
+transition:transform .2s,box-shadow .2s;
 }
 
 .day:hover {
@@ -122,11 +124,6 @@ color:var(--red);
 display:block;
 }
 
-.day:nth-child(4n+1) {background:#fffaf6}
-.day:nth-child(4n+2) {background:#fff2f1}
-.day:nth-child(4n+3) {background:#fffdf6}
-.day:nth-child(4n) {background:#f9eee8}
-
 .day.big {
 grid-column:span 2;
 grid-row:span 2;
@@ -139,13 +136,121 @@ align-items:center;
 .day.big .num {font-size:64px}
 .day.wide {grid-column:span 2}
 
-.day.opened:after {
-content:'♥';
+/* Colores de las casillas */
+.day:not(.opened):nth-child(4n+1) {background:#fffaf6}
+.day:not(.opened):nth-child(4n+2) {background:#fff2f1}
+.day:not(.opened):nth-child(4n+3) {background:#fffdf6}
+.day:not(.opened):nth-child(4n) {background:#f9eee8}
+
+/* Las casillas abiertas permanecen rasgadas */
+.day.opened {
+clip-path:none;
+background:transparent !important;
+box-shadow:none;
+overflow:visible;
+}
+
+.day.opened .num {visibility:hidden}
+
+.day.opened::before,
+.day.opened::after {
+content:attr(data-number);
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font:600 36px 'Playfair Display',serif;
+color:var(--red);
+background:var(--tear-color,var(--paper));
+box-shadow:0 5px 16px #70434a20;
+pointer-events:none;
+}
+
+.day.opened.big::before,
+.day.opened.big::after {font-size:64px}
+
+/* Borde irregular del papel roto */
+.day.opened::before {
+clip-path:polygon(
+0 0,100% 0,100% 45%,
+88% 49%,76% 45%,64% 52%,52% 46%,
+40% 53%,28% 46%,15% 52%,0 47%
+);
+}
+
+.day.opened::after {
+clip-path:polygon(
+0 53%,15% 48%,28% 54%,40% 47%,
+52% 54%,64% 48%,76% 53%,88% 49%,
+100% 54%,100% 100%,0 100%
+);
+}
+
+.day.opened .heart {
 position:absolute;
 right:12px;
 bottom:8px;
+z-index:4;
 color:#bd6472;
 font-size:13px;
+}
+
+/* Animación al abrir por primera vez */
+.day.tearing {
+clip-path:none !important;
+background:transparent !important;
+box-shadow:none !important;
+transform:none !important;
+pointer-events:none;
+}
+
+.day.tearing .num {opacity:0}
+
+.day.tearing::before,
+.day.tearing::after {
+content:attr(data-number);
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font:600 36px 'Playfair Display',serif;
+color:var(--red);
+background:var(--tear-color,var(--paper));
+box-shadow:0 5px 16px #70434a20;
+z-index:3;
+}
+
+.day.tearing.big::before,
+.day.tearing.big::after {font-size:64px}
+
+.day.tearing::before {
+clip-path:polygon(
+0 0,100% 0,100% 47%,87% 51%,
+73% 47%,60% 53%,46% 48%,32% 53%,
+17% 48%,0 52%
+);
+animation:tearTop .72s cubic-bezier(.3,.7,.2,1) forwards;
+}
+
+.day.tearing::after {
+clip-path:polygon(
+0 52%,17% 48%,32% 53%,46% 48%,
+60% 53%,73% 47%,87% 51%,100% 47%,
+100% 100%,0 100%
+);
+animation:tearBottom .72s cubic-bezier(.3,.7,.2,1) forwards;
+}
+
+@keyframes tearTop {
+0% {transform:translate(0,0) rotate(0);opacity:1}
+100% {transform:translate(-48px,-78px) rotate(-23deg);opacity:0}
+}
+
+@keyframes tearBottom {
+0% {transform:translate(0,0) rotate(0);opacity:1}
+100% {transform:translate(48px,78px) rotate(23deg);opacity:0}
 }
 
 footer {
@@ -155,6 +260,7 @@ color:#a38b8a;
 font-size:12px;
 }
 
+/* Ventana de las sorpresas */
 .overlay {
 display:none;
 position:fixed;
@@ -307,6 +413,7 @@ margin:15px 0;
 .list li {padding-left:5px;margin-bottom:5px}
 
 .puzzle-wrap {max-width:540px;margin:20px auto}
+
 .puzzle {
 display:grid;
 grid-template-columns:repeat(4,1fr);
@@ -341,79 +448,6 @@ background:#fff0f0;
 padding:18px;
 margin-top:18px;
 line-height:1.7;
-}
-
-@media(max-width:650px) {
-.calendar {
-grid-template-columns:repeat(3,1fr);
-gap:9px;
-grid-auto-rows:minmax(95px,auto);
-}
-.day {min-height:100px}
-.day .num {font-size:31px}
-.day.big {
-grid-column:span 2;
-grid-row:span 1;
-}
-.day.big .num {font-size:45px}
-.day.wide {grid-column:span 2}
-.cover img {height:205px}
-.modal {padding-top:22px}
-.gallery img {height:270px;width:75%}
-}
-
-@media(max-width:370px) {
-.calendar {grid-template-columns:repeat(2,1fr)}
-.day.big,.day.wide {grid-column:span 2}
-}
-
-/* Papel de cada casilla: se divide en dos trozos al abrirla */
-.day.tearing {
-clip-path:none !important;
-background:transparent !important;
-box-shadow:none !important;
-transform:none !important;
-pointer-events:none;
-}
-
-.day.tearing .num {opacity:0}
-
-.day.tearing::before,
-.day.tearing::after {
-content:attr(data-number);
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-font:600 36px 'Playfair Display',serif;
-color:var(--red);
-background:var(--tear-color,var(--paper));
-box-shadow:0 5px 16px #70434a20;
-z-index:3;
-}
-
-.day.tearing.big::before,
-.day.tearing.big::after {font-size:64px}
-
-.day.tearing::before {
-clip-path:polygon(0 0,100% 0,100% 47%,87% 51%,73% 47%,60% 53%,46% 48%,32% 53%,17% 48%,0 52%);
-animation:tearTop .72s cubic-bezier(.3,.7,.2,1) forwards;
-}
-
-.day.tearing::after {
-clip-path:polygon(0 52%,17% 48%,32% 53%,46% 48%,60% 53%,73% 47%,87% 51%,100% 47%,100% 100%,0 100%);
-animation:tearBottom .72s cubic-bezier(.3,.7,.2,1) forwards;
-}
-
-@keyframes tearTop {
-0% {transform:translate(0,0) rotate(0);opacity:1}
-100% {transform:translate(-48px,-78px) rotate(-23deg);opacity:0}
-}
-
-@keyframes tearBottom {
-0% {transform:translate(0,0) rotate(0);opacity:1}
-100% {transform:translate(48px,78px) rotate(23deg);opacity:0}
 }
 
 /* Visor de fotografías ampliadas */
@@ -473,8 +507,36 @@ justify-content:center;
 font-size:26px;
 }
 
+@media(max-width:650px) {
+.calendar {
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+grid-auto-rows:minmax(95px,auto);
+}
+.day {min-height:100px}
+.day .num {font-size:31px}
+.day.big {
+grid-column:span 2;
+grid-row:span 1;
+}
+.day.big .num {font-size:45px}
+.day.opened.big::before,
+.day.opened.big::after,
+.day.tearing.big::before,
+.day.tearing.big::after {font-size:45px}
+.day.wide {grid-column:span 2}
+.cover img {height:205px}
+.modal {padding-top:22px}
+.gallery img {height:270px;width:75%}
+}
+
 @media(max-width:500px) {
 .photo-download {font-size:12px;padding:10px 12px}
+}
+
+@media(max-width:370px) {
+.calendar {grid-template-columns:repeat(2,1fr)}
+.day.big,.day.wide {grid-column:span 2}
 }
 </style>
 </head>
@@ -753,8 +815,7 @@ let galleryIndex=0;
 let selectedPiece=null;
 let pieces=[];
 
-/* Devuelve el día actual de diciembre de 2026.
-   Fuera de ese mes, no se puede abrir ninguna casilla. */
+/* Fecha real del calendario: diciembre de 2026 */
 function getTodayDay() {
 const now=new Date();
 
@@ -765,25 +826,26 @@ return null;
 return now.getDate();
 }
 
+/* El progreso se guarda localmente en cada navegador */
 function getOpened() {
 try {
-return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+return Array.isArray(saved) ? saved : [];
 } catch(e) {
 return [];
 }
 }
 
 function markOpened(day) {
-let a=getOpened();
+const opened=getOpened();
 
-if(!a.includes(day)) {
-a.push(day);
-localStorage.setItem(STORAGE_KEY,JSON.stringify(a));
+if(!opened.includes(day)) {
+opened.push(day);
+localStorage.setItem(STORAGE_KEY,JSON.stringify(opened));
 }
 }
 
-/* Guarda una distribución aleatoria para que no cambie
-   cada vez que se recarga la página. */
+/* Orden aleatorio independiente en cada navegador */
 function getRandomOrder() {
 try {
 const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
@@ -809,26 +871,32 @@ localStorage.setItem(ORDER_KEY,JSON.stringify(order));
 return order;
 }
 
+/* Construcción del calendario */
 function createCalendar() {
 const cal=document.getElementById("calendar");
 const opened=getOpened();
 const today=getTodayDay();
 const order=getRandomOrder();
 
+const tileColors=["#fffaf6","#fff2f1","#fffdf6","#f9eee8"];
+
 cal.innerHTML="";
 
-order.forEach(n=>{
-let b=document.createElement("button");
+order.forEach((n,index)=>{
+const b=document.createElement("button");
 
 b.className="day"+
 ([6,15,24].includes(n)?" big":"")+
 ([2,11,20].includes(n)?" wide":"")+
 (opened.includes(n)?" opened":"");
 
-/* Por fuera solo se muestra el número. */
-b.innerHTML=`<span class="num">${n}</span>`;
+b.style.setProperty("--tear-color",tileColors[index%4]);
+
 b.dataset.number=n;
 b.setAttribute("aria-label","Día "+n);
+
+b.innerHTML=`<span class="num">${n}</span>`+
+(opened.includes(n)?'<span class="heart">♥</span>':"");
 
 b.onclick=()=>{
 if(today===null) {
@@ -836,15 +904,21 @@ alert("Nuestro calendario estará disponible durante diciembre de 2026. ❤️")
 return;
 }
 
-if(n!==today) {
-alert("¡Un poquito de paciencia, mylovee! ❤️ Hoy solo toca abrir el día "+today+".");
+/* Se pueden abrir todos los días anteriores y el actual */
+if(n>today) {
+alert("¡Un poquito de paciencia, mylovee! ❤️ Hoy solo puedes abrir hasta el día "+today+".");
+return;
+}
+
+/* Si ya está abierto, se puede volver a ver sin repetir la rotura */
+if(opened.includes(n)) {
+showDay(n);
 return;
 }
 
 if(b.classList.contains("tearing")) return;
 
-/* El papel se parte en dos antes de revelar la sorpresa. */
-b.style.setProperty("--tear-color",getComputedStyle(b).backgroundColor);
+/* Primera apertura: animación de papel rasgado */
 b.classList.add("tearing");
 
 setTimeout(()=>{
@@ -856,18 +930,23 @@ cal.appendChild(b);
 });
 }
 
+/* Mostrar la sorpresa */
 function showDay(n) {
 const today=getTodayDay();
 
-if(today!==n) return;
+/* Evita abrir días futuros o fuera de diciembre */
+if(today===null || n>today) return;
 
 const d=content[n];
+
+if(!d) return;
+
 const modal=document.getElementById("modalContent");
 galleryIndex=0;
 
 let out="";
 
-/* El día 23 muestra únicamente sus dos documentos. */
+/* El día 23 muestra únicamente sus dos documentos */
 if(n!==23) {
 out=`<div class="eyebrow">Día ${n} · diciembre</div>
 <h2>${titles[n-1]}</h2>`;
@@ -884,13 +963,14 @@ out+=`<ol class="list">${d.list.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 if(d.images) {
 out+=`
 <div class="gallery" id="gallery">
-<button onclick="moveGallery(-1)">‹</button>
+<button onclick="moveGallery(-1)" aria-label="Imagen anterior">‹</button>
 <img id="galleryImage" src="${d.images[0]}" alt="Sorpresa del día ${n}" onclick="openPhoto(this.src)">
-<button onclick="moveGallery(1)">›</button>
+<button onclick="moveGallery(1)" aria-label="Imagen siguiente">›</button>
 </div>
 <div class="dots" id="galleryDots">
 ${d.images.length>1?`1 / ${d.images.length}`:""}
 </div>`;
+
 window.currentImages=d.images;
 }
 
@@ -918,7 +998,7 @@ Y así, poquito a poco, vamos construyendo nuestra historia. Todavía nos quedan
 
 modal.innerHTML=out;
 
-/* Reinicia la animación cada vez que se abre una casilla. */
+/* Reinicia la animación de la tarjeta */
 const modalBox=document.querySelector(".modal");
 modalBox.style.animation="none";
 void modalBox.offsetWidth;
@@ -927,22 +1007,29 @@ modalBox.style.animation="paperTear .85s cubic-bezier(.2,.75,.25,1) both";
 document.getElementById("overlay").classList.add("show");
 document.body.style.overflow="hidden";
 
+/* Guardar el progreso de ESTE navegador */
 markOpened(n);
+
+/* Actualizar el calendario para dejar el papel roto */
 createCalendar();
 
 if(d.puzzle) initPuzzle();
 }
 
+/* Galería de fotografías */
 function moveGallery(dir) {
-let imgs=window.currentImages||[];
+const imgs=window.currentImages||[];
+
 if(imgs.length<2) return;
 
 galleryIndex=(galleryIndex+dir+imgs.length)%imgs.length;
 
 document.getElementById("galleryImage").src=imgs[galleryIndex];
-document.getElementById("galleryDots").textContent=(galleryIndex+1)+" / "+imgs.length;
+document.getElementById("galleryDots").textContent=
+(galleryIndex+1)+" / "+imgs.length;
 }
 
+/* Cerrar sorpresa */
 function closeModal() {
 closePhotoIfOpen();
 document.getElementById("overlay").classList.remove("show");
@@ -951,6 +1038,7 @@ document.body.style.overflow="";
 
 function closePhotoIfOpen() {
 const viewer=document.getElementById("photoViewer");
+
 if(viewer) {
 viewer.classList.remove("show");
 document.getElementById("photoLarge").src="";
@@ -964,12 +1052,13 @@ if(e.target.id==="overlay") closeModal();
 document.addEventListener("keydown",e=>{
 if(e.key==="Escape") {
 const viewer=document.getElementById("photoViewer");
+
 if(viewer.classList.contains("show")) closePhoto();
 else closeModal();
 }
 });
 
-/* Abre cualquier fotografía del contenido a pantalla completa. */
+/* Ampliar y descargar fotografías */
 function openPhoto(src) {
 const viewer=document.getElementById("photoViewer");
 const img=document.getElementById("photoLarge");
@@ -977,7 +1066,9 @@ const download=document.getElementById("photoDownload");
 
 img.src=src;
 download.href=src;
-const filename=decodeURIComponent(src.split("/").pop().split("?")[0]) || "foto-calendario.jpg";
+
+const filename=decodeURIComponent(src.split("/").pop().split("?")[0])||"foto-calendario.jpg";
+
 download.download=filename;
 viewer.classList.add("show");
 document.body.style.overflow="hidden";
@@ -986,29 +1077,34 @@ document.body.style.overflow="hidden";
 function closePhoto() {
 document.getElementById("photoViewer").classList.remove("show");
 document.getElementById("photoLarge").src="";
+
 document.body.style.overflow=
-document.getElementById("overlay").classList.contains("show") ? "hidden" : "";
+document.getElementById("overlay").classList.contains("show")?"hidden":"";
 }
 
 document.getElementById("photoViewer").addEventListener("click",e=>{
 if(e.target.id==="photoViewer") closePhoto();
 });
 
-/* También permite ampliar cualquier imagen que se añada dentro de una sorpresa. */
+/* Ampliar también las imágenes que se añadan a las sorpresas */
 document.getElementById("modalContent").addEventListener("click",e=>{
 const img=e.target.closest("img");
+
 if(img && img.id!=="photoLarge" && !img.hasAttribute("onclick")) {
-openPhoto(img.currentSrc || img.src);
+openPhoto(img.currentSrc||img.src);
 }
 });
 
+/* Puzzle interactivo del día 6 */
 function initPuzzle() {
 const el=document.getElementById("puzzle");
+
+selectedPiece=null;
 
 pieces=Array.from({length:24},(_,i)=>i);
 
 for(let i=pieces.length-1;i>0;i--) {
-let j=Math.floor(Math.random()*(i+1));
+const j=Math.floor(Math.random()*(i+1));
 [pieces[i],pieces[j]]=[pieces[j],pieces[i]];
 }
 
@@ -1016,7 +1112,8 @@ function draw() {
 el.innerHTML="";
 
 pieces.forEach((v,pos)=>{
-let p=document.createElement("div");
+const p=document.createElement("div");
+
 p.className="piece";
 
 p.style.backgroundPosition=
@@ -1040,19 +1137,23 @@ swap(Number(e.dataTransfer.getData("text/plain")),pos);
 p.addEventListener("click",()=>{
 if(selectedPiece===null) {
 selectedPiece=pos;
-p.classList.add("selected");
+draw();
 } else {
 swap(selectedPiece,pos);
 selectedPiece=null;
 }
 });
 
+if(selectedPiece===pos) {
+p.classList.add("selected");
+}
+
 el.appendChild(p);
 });
 }
 
 function swap(a,b) {
-if(a===null||a===b) return;
+if(a===null || a===b) return;
 
 [pieces[a],pieces[b]]=[pieces[b],pieces[a]];
 selectedPiece=null;
@@ -1067,7 +1168,9 @@ document.getElementById("puzzleSuccess").style.display="block";
 draw();
 }
 
+/* Iniciar */
 createCalendar();
 </script>
+
 </body>
 </html>
