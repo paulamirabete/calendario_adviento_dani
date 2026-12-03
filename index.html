@@ -10,403 +10,365 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
---cream:#fff8ef;
---paper:#fffdf9;
---pink:#f5dce0;
---rose:#c96c79;
---red:#a93648;
---ink:#49383a;
---muted:#8d7778;
---shadow:0 12px 35px #70434a18;
+  --cream:#fff7ed;
+  --paper:#fffdf9;
+  --pink:#f3cbd3;
+  --rose:#d8798b;
+  --red:#a93648;
+  --ink:#49383a;
+  --muted:#8d7778;
+  --shadow:0 12px 35px #70434a20;
 }
 
 * {box-sizing:border-box}
 
 body {
-margin:0;
-background:
-radial-gradient(circle at 12% 8%,#f8e6e5 0,transparent 28%),
-radial-gradient(circle at 90% 30%,#f7e9d8 0,transparent 25%),
-var(--cream);
-color:var(--ink);
-font-family:'DM Sans',sans-serif;
-min-height:100vh;
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 8%,#f8dfe2 0,transparent 28%),
+    radial-gradient(circle at 90% 30%,#f5e3d2 0,transparent 25%),
+    var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
 }
 
 header {text-align:center;padding:35px 16px 18px}
 
 .eyebrow {
-color:var(--rose);
-letter-spacing:3px;
-text-transform:uppercase;
-font-size:11px;
-font-weight:700;
+  color:var(--rose);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:700;
 }
 
 h1 {
-font:600 clamp(35px,7vw,62px) 'Playfair Display',serif;
-margin:8px 0;
-color:#633f47;
+  font:600 clamp(35px,7vw,62px) 'Playfair Display',serif;
+  margin:8px 0;
+  color:#633f47;
 }
 
 .subtitle {color:var(--muted);font-size:14px}
 
 .cover {
-width:min(360px,88vw);
-margin:12px auto 28px;
-padding:13px 13px 22px;
-background:white;
-box-shadow:var(--shadow);
-transform:rotate(-1.5deg);
-border:1px solid #f0e5df;
+  width:min(360px,88vw);
+  margin:12px auto 28px;
+  padding:13px 13px 22px;
+  background:white;
+  box-shadow:var(--shadow);
+  transform:rotate(-1.5deg);
+  border:1px solid #f0e5df;
 }
 
 .cover img {
-display:block;
-width:100%;
-height:230px;
-object-fit:cover;
+  display:block;
+  width:100%;
+  height:230px;
+  object-fit:cover;
 }
 
 .cover figcaption {
-font:italic 18px 'Playfair Display',serif;
-text-align:center;
-padding-top:13px;
+  font:italic 18px 'Playfair Display',serif;
+  text-align:center;
+  padding-top:13px;
 }
 
 .intro {
-max-width:620px;
-margin:0 auto 24px;
-padding:0 20px;
-text-align:center;
-color:#806c6c;
-line-height:1.7;
-font-size:14px;
+  max-width:620px;
+  margin:0 auto 24px;
+  padding:0 20px;
+  text-align:center;
+  color:#806c6c;
+  line-height:1.7;
+  font-size:14px;
 }
 
+/* CALENDARIO */
 .calendar {
-width:min(960px,94vw);
-margin:0 auto 55px;
-display:grid;
-grid-template-columns:repeat(6,1fr);
-grid-auto-rows:minmax(105px,auto);
-gap:13px;
+  width:min(960px,94vw);
+  margin:0 auto 55px;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:minmax(105px,auto);
+  gap:13px;
 }
 
+/* Casillas normales: completamente lisas */
 .day {
-position:relative;
-border:0;
-cursor:pointer;
-color:var(--ink);
-background:var(--paper);
-min-height:115px;
-padding:14px 10px 12px;
-box-shadow:0 5px 16px #70434a12;
-clip-path:polygon(
-0 2%,5% 0,10% 2%,16% 0,22% 2%,29% 0,
-36% 2%,43% 0,50% 2%,57% 0,64% 2%,71% 0,
-78% 2%,85% 0,92% 2%,100% 0,98% 100%,
-90% 98%,82% 100%,74% 98%,66% 100%,58% 98%,
-50% 100%,42% 98%,34% 100%,26% 98%,
-18% 100%,10% 98%,0 100%
-);
-transition:transform .2s,box-shadow .2s;
+  position:relative;
+  border:1px solid #eadbd6;
+  border-radius:5px;
+  cursor:pointer;
+  color:var(--ink);
+  background:#fffaf6;
+  min-height:115px;
+  padding:14px 10px 12px;
+  box-shadow:0 5px 16px #70434a12;
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
 }
 
 .day:hover {
-transform:translateY(-4px) rotate(-1deg);
-box-shadow:var(--shadow);
+  transform:translateY(-4px) rotate(-1deg);
+  box-shadow:var(--shadow);
 }
 
 .day .num {
-font:600 36px 'Playfair Display',serif;
-color:var(--red);
-display:block;
+  font:600 36px 'Playfair Display',serif;
+  color:var(--red);
+  display:block;
 }
 
+.day:nth-child(4n+1) {background:#fff0f1}
+.day:nth-child(4n+2) {background:#f8e1e4}
+.day:nth-child(4n+3) {background:#fff4e8}
+.day:nth-child(4n) {background:#e8eee4}
+
 .day.big {
-grid-column:span 2;
-grid-row:span 2;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
+  grid-column:span 2;
+  grid-row:span 2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 }
 
 .day.big .num {font-size:64px}
 .day.wide {grid-column:span 2}
 
-/* Colores de las casillas */
-.day:not(.opened):nth-child(4n+1) {background:#fffaf6}
-.day:not(.opened):nth-child(4n+2) {background:#fff2f1}
-.day:not(.opened):nth-child(4n+3) {background:#fffdf6}
-.day:not(.opened):nth-child(4n) {background:#f9eee8}
-
-/* Las casillas abiertas permanecen rasgadas */
+/* CASILLAS ABIERTAS: agujero rasgado */
 .day.opened {
-clip-path:none;
-background:transparent !important;
-box-shadow:none;
-overflow:visible;
+  border:0;
+  border-radius:0;
+  background:#f3e5dc !important;
+  box-shadow:inset 0 0 22px #76514b25;
+  overflow:visible;
+  transform:none;
+  clip-path:none;
 }
 
-.day.opened .num {visibility:hidden}
+/* Número arriba a la izquierda */
+.day.opened .num {
+  position:absolute;
+  top:9px;
+  left:12px;
+  z-index:5;
+  font-size:25px;
+  color:#a93648;
+}
 
-.day.opened::before,
+/* Agujero central con borde irregular */
 .day.opened::after {
-content:attr(data-number);
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-font:600 36px 'Playfair Display',serif;
-color:var(--red);
-background:var(--tear-color,var(--paper));
-box-shadow:0 5px 16px #70434a20;
-pointer-events:none;
-}
-
-.day.opened.big::before,
-.day.opened.big::after {font-size:64px}
-
-/* Borde irregular del papel roto */
-.day.opened::before {
-clip-path:polygon(
-0 0,100% 0,100% 45%,
-88% 49%,76% 45%,64% 52%,52% 46%,
-40% 53%,28% 46%,15% 52%,0 47%
-);
-}
-
-.day.opened::after {
-clip-path:polygon(
-0 53%,15% 48%,28% 54%,40% 47%,
-52% 54%,64% 48%,76% 53%,88% 49%,
-100% 54%,100% 100%,0 100%
-);
+  content:"";
+  position:absolute;
+  inset:25% 13%;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at center,#a98c8060 0%,#bca39740 45%,transparent 75%);
+  box-shadow:
+    inset 0 5px 13px #65443c45,
+    inset 0 -3px 8px #fff8ef90;
+  clip-path:polygon(
+    4% 10%,15% 5%,25% 10%,37% 3%,49% 9%,
+    62% 4%,74% 10%,87% 5%,98% 13%,
+    94% 29%,100% 42%,94% 57%,99% 73%,
+    87% 91%,73% 86%,61% 98%,47% 91%,
+    34% 98%,22% 90%,8% 95%,12% 77%,
+    1% 63%,7% 47%,0 30%
+  );
+  pointer-events:none;
 }
 
 .day.opened .heart {
-position:absolute;
-right:12px;
-bottom:8px;
-z-index:4;
-color:#bd6472;
-font-size:13px;
+  position:absolute;
+  right:12px;
+  bottom:8px;
+  z-index:5;
+  color:#bd6472;
+  font-size:13px;
 }
 
-/* Animación al abrir por primera vez */
+/* Animación de rotura al abrir por primera vez */
 .day.tearing {
-clip-path:none !important;
-background:transparent !important;
-box-shadow:none !important;
-transform:none !important;
-pointer-events:none;
+  overflow:visible;
+  background:transparent !important;
+  border:0;
+  box-shadow:none;
+  transform:none;
+  pointer-events:none;
 }
 
 .day.tearing .num {opacity:0}
 
 .day.tearing::before,
 .day.tearing::after {
-content:attr(data-number);
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-font:600 36px 'Playfair Display',serif;
-color:var(--red);
-background:var(--tear-color,var(--paper));
-box-shadow:0 5px 16px #70434a20;
-z-index:3;
+  content:attr(data-number);
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:600 36px 'Playfair Display',serif;
+  color:var(--red);
+  background:var(--tear-color,#fff0f1);
+  box-shadow:0 5px 16px #70434a20;
+  z-index:3;
 }
 
 .day.tearing.big::before,
 .day.tearing.big::after {font-size:64px}
 
 .day.tearing::before {
-clip-path:polygon(
-0 0,100% 0,100% 47%,87% 51%,
-73% 47%,60% 53%,46% 48%,32% 53%,
-17% 48%,0 52%
-);
-animation:tearTop .72s cubic-bezier(.3,.7,.2,1) forwards;
+  clip-path:polygon(
+    0 0,100% 0,100% 47%,87% 51%,
+    73% 47%,60% 53%,46% 48%,32% 53%,
+    17% 48%,0 52%
+  );
+  animation:tearTop .72s cubic-bezier(.3,.7,.2,1) forwards;
 }
 
 .day.tearing::after {
-clip-path:polygon(
-0 52%,17% 48%,32% 53%,46% 48%,
-60% 53%,73% 47%,87% 51%,100% 47%,
-100% 100%,0 100%
-);
-animation:tearBottom .72s cubic-bezier(.3,.7,.2,1) forwards;
+  clip-path:polygon(
+    0 52%,17% 48%,32% 53%,46% 48%,
+    60% 53%,73% 47%,87% 51%,100% 47%,
+    100% 100%,0 100%
+  );
+  animation:tearBottom .72s cubic-bezier(.3,.7,.2,1) forwards;
 }
 
 @keyframes tearTop {
-0% {transform:translate(0,0) rotate(0);opacity:1}
-100% {transform:translate(-48px,-78px) rotate(-23deg);opacity:0}
+  0% {transform:translate(0,0) rotate(0);opacity:1}
+  100% {transform:translate(-48px,-78px) rotate(-23deg);opacity:0}
 }
 
 @keyframes tearBottom {
-0% {transform:translate(0,0) rotate(0);opacity:1}
-100% {transform:translate(48px,78px) rotate(23deg);opacity:0}
+  0% {transform:translate(0,0) rotate(0);opacity:1}
+  100% {transform:translate(48px,78px) rotate(23deg);opacity:0}
 }
 
 footer {
-text-align:center;
-padding:0 15px 35px;
-color:#a38b8a;
-font-size:12px;
+  text-align:center;
+  padding:0 15px 35px;
+  color:#a38b8a;
+  font-size:12px;
 }
 
-/* Ventana de las sorpresas */
+/* VENTANA DE LAS SORPRESAS */
 .overlay {
-display:none;
-position:fixed;
-inset:0;
-background:#342328a8;
-z-index:10;
-padding:18px;
-overflow:auto;
-align-items:center;
-justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#342328b8;
+  z-index:10;
+  padding:18px;
+  overflow:auto;
+  align-items:center;
+  justify-content:center;
 }
 
 .overlay.show {display:flex}
 
 .modal {
-position:relative;
-background:var(--paper);
-width:min(760px,100%);
-max-height:92vh;
-overflow:auto;
-padding:30px clamp(18px,5vw,44px) 34px;
-box-shadow:0 20px 70px #24141855;
-border:1px solid #f0dedb;
-clip-path:polygon(
-0 0,7% 2%,14% 0,22% 2%,30% 0,38% 2%,
-46% 0,54% 2%,62% 0,70% 2%,78% 0,86% 2%,
-94% 0,100% 2%,98% 100%,90% 98%,82% 100%,
-74% 98%,66% 100%,58% 98%,50% 100%,42% 98%,
-34% 100%,26% 98%,18% 100%,10% 98%,0 100%
-);
-animation:paperTear .85s cubic-bezier(.2,.75,.25,1) both;
+  position:relative;
+  background:var(--paper);
+  width:min(760px,100%);
+  max-height:92vh;
+  overflow:auto;
+  padding:30px clamp(18px,5vw,44px) 34px;
+  box-shadow:0 20px 70px #24141855;
+  border:1px solid #f0dedb;
+  clip-path:polygon(
+    0 0,7% 2%,14% 0,22% 2%,30% 0,38% 2%,
+    46% 0,54% 2%,62% 0,70% 2%,78% 0,86% 2%,
+    94% 0,100% 2%,98% 100%,90% 98%,82% 100%,
+    74% 98%,66% 100%,58% 98%,50% 100%,42% 98%,
+    34% 100%,26% 98%,18% 100%,10% 98%,0 100%
+  );
+  animation:paperTear .85s cubic-bezier(.2,.75,.25,1) both;
 }
 
 @keyframes paperTear {
-0% {
-opacity:0;
-transform:scale(.96) rotate(-1deg);
-clip-path:polygon(
-0 49%,8% 52%,16% 48%,24% 52%,32% 48%,
-40% 52%,48% 48%,56% 52%,64% 48%,72% 52%,
-80% 48%,88% 52%,100% 49%,
-100% 51%,88% 48%,80% 52%,72% 48%,64% 52%,
-56% 48%,48% 52%,40% 48%,32% 52%,24% 48%,
-16% 52%,8% 48%,0 51%
-);
-}
-35% {
-opacity:1;
-transform:scale(1.015) rotate(.5deg);
-clip-path:polygon(
-0 0,8% 3%,16% 0,24% 3%,32% 0,
-40% 3%,48% 0,56% 3%,64% 0,72% 3%,
-80% 0,88% 3%,100% 0,
-100% 100%,88% 97%,80% 100%,72% 97%,
-64% 100%,56% 97%,48% 100%,40% 97%,
-32% 100%,24% 97%,16% 100%,8% 97%,0 100%
-);
-}
-100% {
-opacity:1;
-transform:scale(1) rotate(0);
-clip-path:polygon(
-0 0,7% 2%,14% 0,22% 2%,30% 0,38% 2%,
-46% 0,54% 2%,62% 0,70% 2%,78% 0,86% 2%,
-94% 0,100% 2%,98% 100%,90% 98%,82% 100%,
-74% 98%,66% 100%,58% 98%,50% 100%,42% 98%,
-34% 100%,26% 98%,18% 100%,10% 98%,0 100%
-);
-}
+  0% {opacity:0;transform:scale(.96) rotate(-1deg)}
+  35% {opacity:1;transform:scale(1.015) rotate(.5deg)}
+  100% {opacity:1;transform:scale(1) rotate(0)}
 }
 
 .close {
-position:sticky;
-float:right;
-top:0;
-border:0;
-background:#f7e6e5;
-color:#854c56;
-border-radius:50%;
-width:36px;
-height:36px;
-font-size:21px;
-cursor:pointer;
-z-index:2;
+  position:sticky;
+  float:right;
+  top:0;
+  border:0;
+  background:#f7dce1;
+  color:#854c56;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:21px;
+  cursor:pointer;
+  z-index:2;
 }
 
 .modal h2 {
-font:600 clamp(26px,5vw,39px) 'Playfair Display',serif;
-color:#754953;
-margin:5px 40px 18px 0;
+  font:600 clamp(26px,5vw,39px) 'Playfair Display',serif;
+  color:#754953;
+  margin:5px 40px 18px 0;
 }
 
 .modal .bodytext {
-white-space:pre-line;
-line-height:1.8;
-font-size:15px;
-color:#655354;
+  white-space:pre-line;
+  line-height:1.8;
+  font-size:15px;
+  color:#655354;
 }
 
 .gallery {
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-margin:16px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:16px 0;
 }
 
 .gallery img {
-width:min(75%,510px);
-height:360px;
-object-fit:contain;
+  width:min(75%,510px);
+  height:360px;
+  object-fit:contain;
 }
 
 .gallery button,.action {
-border:0;
-background:#f1dadd;
-color:#804b54;
-padding:10px 15px;
-border-radius:30px;
-cursor:pointer;
-font:600 14px 'DM Sans';
+  border:0;
+  background:#f1dadd;
+  color:#804b54;
+  padding:10px 15px;
+  border-radius:30px;
+  cursor:pointer;
+  font:600 14px 'DM Sans';
 }
 
 .dots {
-text-align:center;
-color:#b47b82;
-font-size:13px;
+  text-align:center;
+  color:#b47b82;
+  font-size:13px;
 }
 
 .spotify {
-display:inline-block;
-margin:12px 0;
-background:#e6f3e8;
-color:#23613b;
-padding:12px 18px;
-border-radius:30px;
-text-decoration:none;
-font-weight:700;
+  display:inline-block;
+  margin:12px 0;
+  background:#e6f3e8;
+  color:#23613b;
+  padding:12px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:700;
 }
 
 .note {
-background:#fff3f0;
-padding:16px 18px;
-border-left:3px solid #cf8790;
-line-height:1.7;
-margin:15px 0;
+  background:#fff0ed;
+  padding:16px 18px;
+  border-left:3px solid #cf8790;
+  line-height:1.7;
+  margin:15px 0;
 }
 
 .list {line-height:1.85;padding-left:23px}
@@ -415,128 +377,128 @@ margin:15px 0;
 .puzzle-wrap {max-width:540px;margin:20px auto}
 
 .puzzle {
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:3px;
-touch-action:pan-y;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:3px;
+  touch-action:pan-y;
 }
 
 .piece {
-aspect-ratio:1/1;
-background-image:url('./6.Puzzle.jpg');
-background-size:400% 600%;
-border:1px solid #fff;
-cursor:grab;
-touch-action:none;
+  aspect-ratio:1/1;
+  background-image:url('./6.Puzzle.jpg');
+  background-size:400% 600%;
+  border:1px solid #fff;
+  cursor:grab;
+  touch-action:none;
 }
 
 .piece.selected {
-outline:3px solid #c96c79;
-z-index:1;
+  outline:3px solid #c96c79;
+  z-index:1;
 }
 
 .puzzle-help {
-text-align:center;
-color:var(--muted);
-font-size:13px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .success {
-display:none;
-text-align:center;
-background:#fff0f0;
-padding:18px;
-margin-top:18px;
-line-height:1.7;
+  display:none;
+  text-align:center;
+  background:#fff0f0;
+  padding:18px;
+  margin-top:18px;
+  line-height:1.7;
 }
 
-/* Visor de fotografías ampliadas */
+/* VISOR DE FOTOGRAFÍAS */
 .cover img,.gallery img {cursor:zoom-in}
 
 .photo-viewer {
-display:none;
-position:fixed;
-inset:0;
-z-index:50;
-background:#171315f5;
-align-items:center;
-justify-content:center;
-padding:78px 14px 24px;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#171315f5;
+  align-items:center;
+  justify-content:center;
+  padding:78px 14px 24px;
 }
 
 .photo-viewer.show {display:flex}
 
 .photo-viewer > img {
-display:block;
-max-width:100%;
-max-height:100%;
-width:auto;
-height:auto;
-object-fit:contain;
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
 }
 
 .photo-toolbar {
-position:absolute;
-top:16px;
-left:16px;
-right:16px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
+  position:absolute;
+  top:16px;
+  left:16px;
+  right:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 
 .photo-download,.photo-close {
-border:1px solid #ffffff55;
-background:#ffffff24;
-color:#fff;
-border-radius:30px;
-padding:11px 16px;
-font:600 14px 'DM Sans',sans-serif;
-text-decoration:none;
-cursor:pointer;
+  border:1px solid #ffffff55;
+  background:#ffffff24;
+  color:#fff;
+  border-radius:30px;
+  padding:11px 16px;
+  font:600 14px 'DM Sans',sans-serif;
+  text-decoration:none;
+  cursor:pointer;
 }
 
 .photo-close {
-width:42px;
-height:42px;
-padding:0;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:26px;
+  width:42px;
+  height:42px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
 }
 
 @media(max-width:650px) {
-.calendar {
-grid-template-columns:repeat(3,1fr);
-gap:9px;
-grid-auto-rows:minmax(95px,auto);
-}
-.day {min-height:100px}
-.day .num {font-size:31px}
-.day.big {
-grid-column:span 2;
-grid-row:span 1;
-}
-.day.big .num {font-size:45px}
-.day.opened.big::before,
-.day.opened.big::after,
-.day.tearing.big::before,
-.day.tearing.big::after {font-size:45px}
-.day.wide {grid-column:span 2}
-.cover img {height:205px}
-.modal {padding-top:22px}
-.gallery img {height:270px;width:75%}
+  .calendar {
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    grid-auto-rows:minmax(95px,auto);
+  }
+
+  .day {min-height:100px}
+  .day .num {font-size:31px}
+
+  .day.big {
+    grid-column:span 2;
+    grid-row:span 1;
+  }
+
+  .day.big .num {font-size:45px}
+  .day.opened .num {font-size:23px}
+  .day.wide {grid-column:span 2}
+  .cover img {height:205px}
+  .modal {padding-top:22px}
+  .gallery img {height:270px;width:75%}
 }
 
 @media(max-width:500px) {
-.photo-download {font-size:12px;padding:10px 12px}
+  .photo-download {font-size:12px;padding:10px 12px}
 }
 
 @media(max-width:370px) {
-.calendar {grid-template-columns:repeat(2,1fr)}
-.day.big,.day.wide {grid-column:span 2}
+  .calendar {grid-template-columns:repeat(2,1fr)}
+  .day.big,.day.wide {grid-column:span 2}
 }
 </style>
 </head>
@@ -544,18 +506,18 @@ grid-row:span 1;
 <body>
 
 <header>
-<div class="eyebrow">Diciembre 2026 · para nosotros</div>
-<h1>Nuestro pequeño diciembre</h1>
-<div class="subtitle">24 días, 24 pequeñas sorpresas ♡</div>
+  <div class="eyebrow">Diciembre 2026 · para nosotros</div>
+  <h1>Nuestro pequeño diciembre</h1>
+  <div class="subtitle">24 días, 24 pequeñas sorpresas ♡</div>
 </header>
 
 <figure class="cover">
-<img src="./1aaa.portada.jpg" alt="Nuestra portada" onclick="openPhoto(this.src)">
-<figcaption>Un diciembre un poquito más nuestro ♡</figcaption>
+  <img src="./1aaa.portada.jpg" alt="Nuestra portada" onclick="openPhoto(this.src)">
+  <figcaption>Un diciembre un poquito más nuestro ♡</figcaption>
 </figure>
 
 <p class="intro">
-Cada día tienes una pequeña sorpresa esperándote. Abre las casillas poquito a poco y disfruta de cada trocito de nosotros. Te quiero, mi niño. ❤️
+  Cada día tienes una pequeña sorpresa esperándote. Abre las casillas poquito a poco y disfruta de cada trocito de nosotros. Te quiero, mi niño. ❤️
 </p>
 
 <main class="calendar" id="calendar"></main>
@@ -563,18 +525,18 @@ Cada día tienes una pequeña sorpresa esperándote. Abre las casillas poquito a
 <footer>Hecho con muchísimo cariño, para ti. ❤️</footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
-<section class="modal">
-<button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
-<div id="modalContent"></div>
-</section>
+  <section class="modal">
+    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
+    <div id="modalContent"></div>
+  </section>
 </div>
 
 <div class="photo-viewer" id="photoViewer" aria-modal="true" role="dialog" aria-label="Fotografía ampliada">
-<div class="photo-toolbar">
-<a class="photo-download" id="photoDownload" href="#" download>↓ Descargar imagen</a>
-<button class="photo-close" type="button" onclick="closePhoto()" aria-label="Cerrar fotografía">×</button>
-</div>
-<img id="photoLarge" src="" alt="Fotografía ampliada">
+  <div class="photo-toolbar">
+    <a class="photo-download" id="photoDownload" href="#" download>↓ Descargar imagen</a>
+    <button class="photo-close" type="button" onclick="closePhoto()" aria-label="Cerrar fotografía">×</button>
+  </div>
+  <img id="photoLarge" src="" alt="Fotografía ampliada">
 </div>
 
 <script>
@@ -815,360 +777,348 @@ let galleryIndex=0;
 let selectedPiece=null;
 let pieces=[];
 
-/* Fecha real del calendario: diciembre de 2026 */
+/* Fecha del calendario */
 function getTodayDay() {
-const now=new Date();
+  const now=new Date();
 
-if(now.getFullYear()!==2026 || now.getMonth()!==11) {
-return null;
+  if(now.getFullYear()!==2026 || now.getMonth()!==11) {
+    return null;
+  }
+
+  return now.getDate();
 }
 
-return now.getDate();
-}
-
-/* El progreso se guarda localmente en cada navegador */
+/* Progreso independiente en cada navegador */
 function getOpened() {
-try {
-const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-return Array.isArray(saved) ? saved : [];
-} catch(e) {
-return [];
-}
+  try {
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch(e) {
+    return [];
+  }
 }
 
 function markOpened(day) {
-const opened=getOpened();
+  const opened=getOpened();
 
-if(!opened.includes(day)) {
-opened.push(day);
-localStorage.setItem(STORAGE_KEY,JSON.stringify(opened));
-}
+  if(!opened.includes(day)) {
+    opened.push(day);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(opened));
+  }
 }
 
-/* Orden aleatorio independiente en cada navegador */
+/* Orden aleatorio que se conserva */
 function getRandomOrder() {
-try {
-const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
+  try {
+    const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
 
-if(
-Array.isArray(saved) &&
-saved.length===24 &&
-new Set(saved).size===24 &&
-saved.every(n=>Number.isInteger(n)&&n>=1&&n<=24)
-) {
-return saved;
+    if(
+      Array.isArray(saved) &&
+      saved.length===24 &&
+      new Set(saved).size===24 &&
+      saved.every(n=>Number.isInteger(n)&&n>=1&&n<=24)
+    ) {
+      return saved;
+    }
+  } catch(e) {}
+
+  const order=Array.from({length:24},(_,i)=>i+1);
+
+  for(let i=order.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+
+  localStorage.setItem(ORDER_KEY,JSON.stringify(order));
+  return order;
 }
-} catch(e) {}
 
-const order=Array.from({length:24},(_,i)=>i+1);
-
-for(let i=order.length-1;i>0;i--) {
-const j=Math.floor(Math.random()*(i+1));
-[order[i],order[j]]=[order[j],order[i]];
-}
-
-localStorage.setItem(ORDER_KEY,JSON.stringify(order));
-return order;
-}
-
-/* Construcción del calendario */
+/* Crear las casillas */
 function createCalendar() {
-const cal=document.getElementById("calendar");
-const opened=getOpened();
-const today=getTodayDay();
-const order=getRandomOrder();
+  const cal=document.getElementById("calendar");
+  const opened=getOpened();
+  const today=getTodayDay();
+  const order=getRandomOrder();
 
-const tileColors=["#fffaf6","#fff2f1","#fffdf6","#f9eee8"];
+  const tileColors=["#fff0f1","#f8e1e4","#fff4e8","#e8eee4"];
 
-cal.innerHTML="";
+  cal.innerHTML="";
 
-order.forEach((n,index)=>{
-const b=document.createElement("button");
+  order.forEach((n,index)=>{
+    const b=document.createElement("button");
 
-b.className="day"+
-([6,15,24].includes(n)?" big":"")+
-([2,11,20].includes(n)?" wide":"")+
-(opened.includes(n)?" opened":"");
+    b.className="day"+
+      ([6,15,24].includes(n)?" big":"")+
+      ([2,11,20].includes(n)?" wide":"")+
+      (opened.includes(n)?" opened":"");
 
-b.style.setProperty("--tear-color",tileColors[index%4]);
+    b.style.setProperty("--tear-color",tileColors[index%4]);
+    b.dataset.number=n;
+    b.setAttribute("aria-label","Día "+n);
 
-b.dataset.number=n;
-b.setAttribute("aria-label","Día "+n);
+    b.innerHTML=`<span class="num">${n}</span>`+
+      (opened.includes(n)?'<span class="heart">♥</span>':"");
 
-b.innerHTML=`<span class="num">${n}</span>`+
-(opened.includes(n)?'<span class="heart">♥</span>':"");
+    b.onclick=()=>{
+      if(today===null) {
+        alert("Nuestro calendario estará disponible durante diciembre de 2026. ❤️");
+        return;
+      }
 
-b.onclick=()=>{
-if(today===null) {
-alert("Nuestro calendario estará disponible durante diciembre de 2026. ❤️");
-return;
+      if(n>today) {
+        alert("¡Un poquito de paciencia, mylovee! ❤️ Hoy solo puedes abrir hasta el día "+today+".");
+        return;
+      }
+
+      /* Los días ya abiertos se vuelven a mostrar directamente */
+      if(opened.includes(n)) {
+        showDay(n);
+        return;
+      }
+
+      if(b.classList.contains("tearing")) return;
+
+      /* Animación de rotura solo la primera vez */
+      b.classList.add("tearing");
+
+      setTimeout(()=>{
+        showDay(n);
+      },720);
+    };
+
+    cal.appendChild(b);
+  });
 }
 
-/* Se pueden abrir todos los días anteriores y el actual */
-if(n>today) {
-alert("¡Un poquito de paciencia, mylovee! ❤️ Hoy solo puedes abrir hasta el día "+today+".");
-return;
-}
-
-/* Si ya está abierto, se puede volver a ver sin repetir la rotura */
-if(opened.includes(n)) {
-showDay(n);
-return;
-}
-
-if(b.classList.contains("tearing")) return;
-
-/* Primera apertura: animación de papel rasgado */
-b.classList.add("tearing");
-
-setTimeout(()=>{
-showDay(n);
-},720);
-};
-
-cal.appendChild(b);
-});
-}
-
-/* Mostrar la sorpresa */
+/* Mostrar contenido de una sorpresa */
 function showDay(n) {
-const today=getTodayDay();
+  const today=getTodayDay();
 
-/* Evita abrir días futuros o fuera de diciembre */
-if(today===null || n>today) return;
+  if(today===null || n>today) return;
 
-const d=content[n];
+  const d=content[n];
+  if(!d) return;
 
-if(!d) return;
+  const modal=document.getElementById("modalContent");
+  galleryIndex=0;
 
-const modal=document.getElementById("modalContent");
-galleryIndex=0;
+  let out="";
 
-let out="";
+  if(n!==23) {
+    out=`<div class="eyebrow">Día ${n} · diciembre</div>
+    <h2>${titles[n-1]}</h2>`;
+  }
 
-/* El día 23 muestra únicamente sus dos documentos */
-if(n!==23) {
-out=`<div class="eyebrow">Día ${n} · diciembre</div>
-<h2>${titles[n-1]}</h2>`;
+  if(d.text) {
+    out+=`<div class="bodytext">${d.text}</div>`;
+  }
+
+  if(d.list) {
+    out+=`<ol class="list">${d.list.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  }
+
+  if(d.images) {
+    out+=`
+    <div class="gallery" id="gallery">
+      <button onclick="moveGallery(-1)" aria-label="Imagen anterior">‹</button>
+      <img id="galleryImage" src="${d.images[0]}" alt="Sorpresa del día ${n}" onclick="openPhoto(this.src)">
+      <button onclick="moveGallery(1)" aria-label="Imagen siguiente">›</button>
+    </div>
+    <div class="dots" id="galleryDots">
+      ${d.images.length>1?`1 / ${d.images.length}`:""}
+    </div>`;
+
+    window.currentImages=d.images;
+  }
+
+  if(d.link) {
+    out+=`<p><a class="spotify" href="${d.link}" target="_blank" rel="noopener">${d.linkText}</a></p>`;
+  }
+
+  if(d.placeholder) {
+    out+=`<div class="note">
+      <strong>🎞️ Nuestro vídeo estará aquí muy pronto.</strong><br>
+      Un ratito de nuestra historia, preparado con mucho amor. ❤️
+    </div>`;
+  }
+
+  if(d.puzzle) {
+    out+=`
+    <div class="puzzle-wrap">
+      <p class="puzzle-help">Coloca las 24 piezas en su sitio. En móvil, toca primero una pieza y después otra para intercambiarlas. ❤️</p>
+      <div class="puzzle" id="puzzle"></div>
+      <div class="success" id="puzzleSuccess">
+        Y así, poquito a poco, vamos construyendo nuestra historia. Todavía nos quedan muchísimas piezas por colocar, momentos por vivir y recuerdos por crear. Y yo quiero que seas tú quien esté a mi lado en todos ellos. Te quiero, mi niño. ❤️
+      </div>
+    </div>`;
+  }
+
+  modal.innerHTML=out;
+
+  const modalBox=document.querySelector(".modal");
+  modalBox.style.animation="none";
+  void modalBox.offsetWidth;
+  modalBox.style.animation="paperTear .85s cubic-bezier(.2,.75,.25,1) both";
+
+  document.getElementById("overlay").classList.add("show");
+  document.body.style.overflow="hidden";
+
+  markOpened(n);
+
+  /* Actualizar casilla para dejar el agujero permanente */
+  createCalendar();
+
+  if(d.puzzle) initPuzzle();
 }
 
-if(d.text) {
-out+=`<div class="bodytext">${d.text}</div>`;
-}
-
-if(d.list) {
-out+=`<ol class="list">${d.list.map(x=>`<li>${x}</li>`).join("")}</ol>`;
-}
-
-if(d.images) {
-out+=`
-<div class="gallery" id="gallery">
-<button onclick="moveGallery(-1)" aria-label="Imagen anterior">‹</button>
-<img id="galleryImage" src="${d.images[0]}" alt="Sorpresa del día ${n}" onclick="openPhoto(this.src)">
-<button onclick="moveGallery(1)" aria-label="Imagen siguiente">›</button>
-</div>
-<div class="dots" id="galleryDots">
-${d.images.length>1?`1 / ${d.images.length}`:""}
-</div>`;
-
-window.currentImages=d.images;
-}
-
-if(d.link) {
-out+=`<p><a class="spotify" href="${d.link}" target="_blank" rel="noopener">${d.linkText}</a></p>`;
-}
-
-if(d.placeholder) {
-out+=`<div class="note">
-<strong>🎞️ Nuestro vídeo estará aquí muy pronto.</strong><br>
-Un ratito de nuestra historia, preparado con mucho amor. ❤️
-</div>`;
-}
-
-if(d.puzzle) {
-out+=`
-<div class="puzzle-wrap">
-<p class="puzzle-help">Coloca las 24 piezas en su sitio. En móvil, toca primero una pieza y después otra para intercambiarlas. ❤️</p>
-<div class="puzzle" id="puzzle"></div>
-<div class="success" id="puzzleSuccess">
-Y así, poquito a poco, vamos construyendo nuestra historia. Todavía nos quedan muchísimas piezas por colocar, momentos por vivir y recuerdos por crear. Y yo quiero que seas tú quien esté a mi lado en todos ellos. Te quiero, mi niño. ❤️
-</div>
-</div>`;
-}
-
-modal.innerHTML=out;
-
-/* Reinicia la animación de la tarjeta */
-const modalBox=document.querySelector(".modal");
-modalBox.style.animation="none";
-void modalBox.offsetWidth;
-modalBox.style.animation="paperTear .85s cubic-bezier(.2,.75,.25,1) both";
-
-document.getElementById("overlay").classList.add("show");
-document.body.style.overflow="hidden";
-
-/* Guardar el progreso de ESTE navegador */
-markOpened(n);
-
-/* Actualizar el calendario para dejar el papel roto */
-createCalendar();
-
-if(d.puzzle) initPuzzle();
-}
-
-/* Galería de fotografías */
+/* Galería */
 function moveGallery(dir) {
-const imgs=window.currentImages||[];
+  const imgs=window.currentImages||[];
 
-if(imgs.length<2) return;
+  if(imgs.length<2) return;
 
-galleryIndex=(galleryIndex+dir+imgs.length)%imgs.length;
+  galleryIndex=(galleryIndex+dir+imgs.length)%imgs.length;
 
-document.getElementById("galleryImage").src=imgs[galleryIndex];
-document.getElementById("galleryDots").textContent=
-(galleryIndex+1)+" / "+imgs.length;
+  document.getElementById("galleryImage").src=imgs[galleryIndex];
+  document.getElementById("galleryDots").textContent=
+    (galleryIndex+1)+" / "+imgs.length;
 }
 
 /* Cerrar sorpresa */
 function closeModal() {
-closePhotoIfOpen();
-document.getElementById("overlay").classList.remove("show");
-document.body.style.overflow="";
+  closePhotoIfOpen();
+  document.getElementById("overlay").classList.remove("show");
+  document.body.style.overflow="";
 }
 
 function closePhotoIfOpen() {
-const viewer=document.getElementById("photoViewer");
+  const viewer=document.getElementById("photoViewer");
 
-if(viewer) {
-viewer.classList.remove("show");
-document.getElementById("photoLarge").src="";
-}
+  if(viewer) {
+    viewer.classList.remove("show");
+    document.getElementById("photoLarge").src="";
+  }
 }
 
 document.getElementById("overlay").addEventListener("click",e=>{
-if(e.target.id==="overlay") closeModal();
+  if(e.target.id==="overlay") closeModal();
 });
 
 document.addEventListener("keydown",e=>{
-if(e.key==="Escape") {
-const viewer=document.getElementById("photoViewer");
+  if(e.key==="Escape") {
+    const viewer=document.getElementById("photoViewer");
 
-if(viewer.classList.contains("show")) closePhoto();
-else closeModal();
-}
+    if(viewer.classList.contains("show")) closePhoto();
+    else closeModal();
+  }
 });
 
 /* Ampliar y descargar fotografías */
 function openPhoto(src) {
-const viewer=document.getElementById("photoViewer");
-const img=document.getElementById("photoLarge");
-const download=document.getElementById("photoDownload");
+  const viewer=document.getElementById("photoViewer");
+  const img=document.getElementById("photoLarge");
+  const download=document.getElementById("photoDownload");
 
-img.src=src;
-download.href=src;
+  img.src=src;
+  download.href=src;
 
-const filename=decodeURIComponent(src.split("/").pop().split("?")[0])||"foto-calendario.jpg";
+  const filename=decodeURIComponent(src.split("/").pop().split("?")[0])||"foto-calendario.jpg";
 
-download.download=filename;
-viewer.classList.add("show");
-document.body.style.overflow="hidden";
+  download.download=filename;
+  viewer.classList.add("show");
+  document.body.style.overflow="hidden";
 }
 
 function closePhoto() {
-document.getElementById("photoViewer").classList.remove("show");
-document.getElementById("photoLarge").src="";
+  document.getElementById("photoViewer").classList.remove("show");
+  document.getElementById("photoLarge").src="";
 
-document.body.style.overflow=
-document.getElementById("overlay").classList.contains("show")?"hidden":"";
+  document.body.style.overflow=
+    document.getElementById("overlay").classList.contains("show")?"hidden":"";
 }
 
 document.getElementById("photoViewer").addEventListener("click",e=>{
-if(e.target.id==="photoViewer") closePhoto();
+  if(e.target.id==="photoViewer") closePhoto();
 });
 
-/* Ampliar también las imágenes que se añadan a las sorpresas */
 document.getElementById("modalContent").addEventListener("click",e=>{
-const img=e.target.closest("img");
+  const img=e.target.closest("img");
 
-if(img && img.id!=="photoLarge" && !img.hasAttribute("onclick")) {
-openPhoto(img.currentSrc||img.src);
-}
+  if(img && img.id!=="photoLarge" && !img.hasAttribute("onclick")) {
+    openPhoto(img.currentSrc||img.src);
+  }
 });
 
-/* Puzzle interactivo del día 6 */
+/* Puzzle del día 6 */
 function initPuzzle() {
-const el=document.getElementById("puzzle");
+  const el=document.getElementById("puzzle");
 
-selectedPiece=null;
+  selectedPiece=null;
+  pieces=Array.from({length:24},(_,i)=>i);
 
-pieces=Array.from({length:24},(_,i)=>i);
+  for(let i=pieces.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [pieces[i],pieces[j]]=[pieces[j],pieces[i]];
+  }
 
-for(let i=pieces.length-1;i>0;i--) {
-const j=Math.floor(Math.random()*(i+1));
-[pieces[i],pieces[j]]=[pieces[j],pieces[i]];
+  function draw() {
+    el.innerHTML="";
+
+    pieces.forEach((v,pos)=>{
+      const p=document.createElement("div");
+
+      p.className="piece";
+      p.style.backgroundPosition=
+        `${(v%4)*100/3}% ${Math.floor(v/4)*100/5}%`;
+
+      p.dataset.pos=pos;
+      p.draggable=true;
+
+      p.addEventListener("dragstart",e=>{
+        selectedPiece=pos;
+        e.dataTransfer.setData("text/plain",pos);
+      });
+
+      p.addEventListener("dragover",e=>e.preventDefault());
+
+      p.addEventListener("drop",e=>{
+        e.preventDefault();
+        swap(Number(e.dataTransfer.getData("text/plain")),pos);
+      });
+
+      p.addEventListener("click",()=>{
+        if(selectedPiece===null) {
+          selectedPiece=pos;
+          draw();
+        } else {
+          swap(selectedPiece,pos);
+          selectedPiece=null;
+        }
+      });
+
+      if(selectedPiece===pos) p.classList.add("selected");
+
+      el.appendChild(p);
+    });
+  }
+
+  function swap(a,b) {
+    if(a===null || a===b) return;
+
+    [pieces[a],pieces[b]]=[pieces[b],pieces[a]];
+    selectedPiece=null;
+
+    draw();
+
+    if(pieces.every((v,i)=>v===i)) {
+      document.getElementById("puzzleSuccess").style.display="block";
+    }
+  }
+
+  draw();
 }
 
-function draw() {
-el.innerHTML="";
-
-pieces.forEach((v,pos)=>{
-const p=document.createElement("div");
-
-p.className="piece";
-
-p.style.backgroundPosition=
-`${(v%4)*100/3}% ${Math.floor(v/4)*100/5}%`;
-
-p.dataset.pos=pos;
-p.draggable=true;
-
-p.addEventListener("dragstart",e=>{
-selectedPiece=pos;
-e.dataTransfer.setData("text/plain",pos);
-});
-
-p.addEventListener("dragover",e=>e.preventDefault());
-
-p.addEventListener("drop",e=>{
-e.preventDefault();
-swap(Number(e.dataTransfer.getData("text/plain")),pos);
-});
-
-p.addEventListener("click",()=>{
-if(selectedPiece===null) {
-selectedPiece=pos;
-draw();
-} else {
-swap(selectedPiece,pos);
-selectedPiece=null;
-}
-});
-
-if(selectedPiece===pos) {
-p.classList.add("selected");
-}
-
-el.appendChild(p);
-});
-}
-
-function swap(a,b) {
-if(a===null || a===b) return;
-
-[pieces[a],pieces[b]]=[pieces[b],pieces[a]];
-selectedPiece=null;
-
-draw();
-
-if(pieces.every((v,i)=>v===i)) {
-document.getElementById("puzzleSuccess").style.display="block";
-}
-}
-
-draw();
-}
-
-/* Iniciar */
+/* Iniciar calendario */
 createCalendar();
 </script>
 
