@@ -366,6 +366,116 @@ grid-row:span 1;
 .calendar {grid-template-columns:repeat(2,1fr)}
 .day.big,.day.wide {grid-column:span 2}
 }
+
+/* Papel de cada casilla: se divide en dos trozos al abrirla */
+.day.tearing {
+clip-path:none !important;
+background:transparent !important;
+box-shadow:none !important;
+transform:none !important;
+pointer-events:none;
+}
+
+.day.tearing .num {opacity:0}
+
+.day.tearing::before,
+.day.tearing::after {
+content:attr(data-number);
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font:600 36px 'Playfair Display',serif;
+color:var(--red);
+background:var(--tear-color,var(--paper));
+box-shadow:0 5px 16px #70434a20;
+z-index:3;
+}
+
+.day.tearing.big::before,
+.day.tearing.big::after {font-size:64px}
+
+.day.tearing::before {
+clip-path:polygon(0 0,100% 0,100% 47%,87% 51%,73% 47%,60% 53%,46% 48%,32% 53%,17% 48%,0 52%);
+animation:tearTop .72s cubic-bezier(.3,.7,.2,1) forwards;
+}
+
+.day.tearing::after {
+clip-path:polygon(0 52%,17% 48%,32% 53%,46% 48%,60% 53%,73% 47%,87% 51%,100% 47%,100% 100%,0 100%);
+animation:tearBottom .72s cubic-bezier(.3,.7,.2,1) forwards;
+}
+
+@keyframes tearTop {
+0% {transform:translate(0,0) rotate(0);opacity:1}
+100% {transform:translate(-48px,-78px) rotate(-23deg);opacity:0}
+}
+
+@keyframes tearBottom {
+0% {transform:translate(0,0) rotate(0);opacity:1}
+100% {transform:translate(48px,78px) rotate(23deg);opacity:0}
+}
+
+/* Visor de fotografías ampliadas */
+.cover img,.gallery img {cursor:zoom-in}
+
+.photo-viewer {
+display:none;
+position:fixed;
+inset:0;
+z-index:50;
+background:#171315f5;
+align-items:center;
+justify-content:center;
+padding:78px 14px 24px;
+}
+
+.photo-viewer.show {display:flex}
+
+.photo-viewer > img {
+display:block;
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+}
+
+.photo-toolbar {
+position:absolute;
+top:16px;
+left:16px;
+right:16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.photo-download,.photo-close {
+border:1px solid #ffffff55;
+background:#ffffff24;
+color:#fff;
+border-radius:30px;
+padding:11px 16px;
+font:600 14px 'DM Sans',sans-serif;
+text-decoration:none;
+cursor:pointer;
+}
+
+.photo-close {
+width:42px;
+height:42px;
+padding:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+}
+
+@media(max-width:500px) {
+.photo-download {font-size:12px;padding:10px 12px}
+}
 </style>
 </head>
 
@@ -378,7 +488,7 @@ grid-row:span 1;
 </header>
 
 <figure class="cover">
-<img src="./1aaa.portada.jpg" alt="Nuestra portada">
+<img src="./1aaa.portada.jpg" alt="Nuestra portada" onclick="openPhoto(this.src)">
 <figcaption>Un diciembre un poquito más nuestro ♡</figcaption>
 </figure>
 
@@ -395,6 +505,14 @@ Cada día tienes una pequeña sorpresa esperándote. Abre las casillas poquito a
 <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
 <div id="modalContent"></div>
 </section>
+</div>
+
+<div class="photo-viewer" id="photoViewer" aria-modal="true" role="dialog" aria-label="Fotografía ampliada">
+<div class="photo-toolbar">
+<a class="photo-download" id="photoDownload" href="#" download>↓ Descargar imagen</a>
+<button class="photo-close" type="button" onclick="closePhoto()" aria-label="Cerrar fotografía">×</button>
+</div>
+<img id="photoLarge" src="" alt="Fotografía ampliada">
 </div>
 
 <script>
@@ -709,7 +827,7 @@ b.className="day"+
 
 /* Por fuera solo se muestra el número. */
 b.innerHTML=`<span class="num">${n}</span>`;
-
+b.dataset.number=n;
 b.setAttribute("aria-label","Día "+n);
 
 b.onclick=()=>{
@@ -723,7 +841,15 @@ alert("¡Un poquito de paciencia, mylovee! ❤️ Hoy solo toca abrir el día "+
 return;
 }
 
+if(b.classList.contains("tearing")) return;
+
+/* El papel se parte en dos antes de revelar la sorpresa. */
+b.style.setProperty("--tear-color",getComputedStyle(b).backgroundColor);
+b.classList.add("tearing");
+
+setTimeout(()=>{
 showDay(n);
+},720);
 };
 
 cal.appendChild(b);
@@ -759,7 +885,7 @@ if(d.images) {
 out+=`
 <div class="gallery" id="gallery">
 <button onclick="moveGallery(-1)">‹</button>
-<img id="galleryImage" src="${d.images[0]}" alt="Sorpresa del día ${n}">
+<img id="galleryImage" src="${d.images[0]}" alt="Sorpresa del día ${n}" onclick="openPhoto(this.src)">
 <button onclick="moveGallery(1)">›</button>
 </div>
 <div class="dots" id="galleryDots">
@@ -818,8 +944,17 @@ document.getElementById("galleryDots").textContent=(galleryIndex+1)+" / "+imgs.l
 }
 
 function closeModal() {
+closePhotoIfOpen();
 document.getElementById("overlay").classList.remove("show");
 document.body.style.overflow="";
+}
+
+function closePhotoIfOpen() {
+const viewer=document.getElementById("photoViewer");
+if(viewer) {
+viewer.classList.remove("show");
+document.getElementById("photoLarge").src="";
+}
 }
 
 document.getElementById("overlay").addEventListener("click",e=>{
@@ -827,7 +962,44 @@ if(e.target.id==="overlay") closeModal();
 });
 
 document.addEventListener("keydown",e=>{
-if(e.key==="Escape") closeModal();
+if(e.key==="Escape") {
+const viewer=document.getElementById("photoViewer");
+if(viewer.classList.contains("show")) closePhoto();
+else closeModal();
+}
+});
+
+/* Abre cualquier fotografía del contenido a pantalla completa. */
+function openPhoto(src) {
+const viewer=document.getElementById("photoViewer");
+const img=document.getElementById("photoLarge");
+const download=document.getElementById("photoDownload");
+
+img.src=src;
+download.href=src;
+const filename=decodeURIComponent(src.split("/").pop().split("?")[0]) || "foto-calendario.jpg";
+download.download=filename;
+viewer.classList.add("show");
+document.body.style.overflow="hidden";
+}
+
+function closePhoto() {
+document.getElementById("photoViewer").classList.remove("show");
+document.getElementById("photoLarge").src="";
+document.body.style.overflow=
+document.getElementById("overlay").classList.contains("show") ? "hidden" : "";
+}
+
+document.getElementById("photoViewer").addEventListener("click",e=>{
+if(e.target.id==="photoViewer") closePhoto();
+});
+
+/* También permite ampliar cualquier imagen que se añada dentro de una sorpresa. */
+document.getElementById("modalContent").addEventListener("click",e=>{
+const img=e.target.closest("img");
+if(img && img.id!=="photoLarge" && !img.hasAttribute("onclick")) {
+openPhoto(img.currentSrc || img.src);
+}
 });
 
 function initPuzzle() {
